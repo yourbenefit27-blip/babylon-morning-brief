@@ -1,11 +1,11 @@
 {
-  "generated_at_jst": "2027-01-01T16:00:19+09:00",
+  "generated_at_jst": "2027-01-01T16:09:50+09:00",
   "current_year": 2027,
   "current_month": 1,
   "current_month_key": "2027-01",
   "latest_status": {
-    "assessed_at_jst": "2027-01-01T15:59:49+09:00",
-    "assessed_epoch": 1798786789,
+    "assessed_at_jst": "2027-01-01T16:09:46+09:00",
+    "assessed_epoch": 1798787386,
     "trade_date": "2027-01-01",
     "is_trading_day": true,
     "decision": "GO",
@@ -49,8 +49,8 @@
       "トランプ政権、対カナダ自動車関税を35%に 北米協定の軽減は継続 - 日本経済新聞 (2027-01-01 08:29 JST)",
       "「台湾は台湾、中国は中国」、頼総統 トランプ氏発言に反論 - Reuters (2027-01-01 11:33 JST)",
       "トランプ氏、米国に新工場建設の自動車メーカーに関税優遇措置 - TBS NEWS DIG (2027-01-01 10:30 JST)",
-      "トランプ大統領、カナダ自動車関税の脅しを縮小 大晦日の布告で35%の税率を設定 - BigGo ファイナンス (2027-01-01 11:05 JST)",
-      "トランプ氏、カナダ製自動車への関税を35％に引き上げ - WSJ (2027-01-01 08:18 JST)"
+      "トランプ氏、カナダ製自動車への関税を35％に引き上げ - WSJ (2027-01-01 09:06 JST)",
+      "トランプ大統領、カナダ自動車関税の脅しを縮小 大晦日の布告で35%の税率を設定 - BigGo ファイナンス (2027-01-01 11:05 JST)"
     ],
     "news_linked_risks": "要人発言トリガー検知: 深夜要人発言",
     "news_categories": [
@@ -69,14 +69,14 @@
   "usdjpy_pulse": {
     "current_price": 162.55,
     "change_1h_pips": -0.0,
-    "change_day_pips": 23.8,
+    "change_day_pips": 24.7,
     "day_high": 162.989,
     "day_low": 162.211,
     "day_range_pips": 77.8,
     "alert_level": "NORMAL",
     "direction": "FLAT",
     "headline": "ドル円 平常推移 現在 162.55円（直近1時間 -0.0pips / 24h値幅 78pips）",
-    "fetched_at_jst": "2027-01-01T16:00:19+09:00"
+    "fetched_at_jst": "2027-01-01T16:09:50+09:00"
   },
   "breaking_alerts": [
     {
@@ -121,21 +121,39 @@
       ]
     },
     {
-      "title": "パウエルＦＲＢ議長、利下げ急ぐ必要ない－経済は目覚ましく良好 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMDFzY0kwbmVhLU5kNnRiV0M5b0V2UFZYbkUyWEdmUlpmSl95YzdkNHZmbV9IVGhXN3VkTE5aektPNnp1TEx2UnNseWFIbzVqMElCOW5RX1BBMzZjNHBnT2gySGZaakdnZkJrMWUzemRUdGdhbGtWeGZyQmdSdXk5ckpiTkZqY3M?oc=5",
-      "source": "TBS NEWS DIG",
-      "pub_jst": "01/01 12:13 JST",
-      "pub_epoch": 1798773223,
+      "title": "NYダウの指数情報・推移 - Yahoo!ファイナンス",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RX1F0c3NoRW1WOGhKVzFzd0tzWTlBS0NtMVZFbUUyZm14Z1Y5VWhzMjctd201Y2RMTFhBSGx0Rmdqc0ZFY1R2VzZUUG9PVjdUaXc?oc=5",
+      "source": "Yahoo!ファイナンス",
+      "pub_jst": "01/01 13:25 JST",
+      "pub_epoch": 1798777551,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
         {
-          "id": "FED",
-          "label": "FRB・要人"
+          "id": "SHOCK",
+          "label": "突発ショック"
         }
       ],
       "tag_ids": [
-        "FED"
+        "SHOCK"
+      ]
+    },
+    {
+      "title": "米国株動向（1月1日）：イラン情勢で原油価格が上昇、米国株は4日続落で2026年の取引を終了、S&P500指数は年間6.1%上昇、銅鉱株フリーポートは12%超急騰 - 深潮TechFlow",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSG1NNE5kNHJrbHNXRno5ZVZUT25UUllfTjd0ejdZaE9NaTVGTXlvSHdIT01teDlxS3h4aTdteHZKRFlfUlEtN08yZEdlcmtJLVAtVEFSWjlZYlVBTEszbkJJWmY4X2pndHpzdEZvVkpnWUdUcU1sU0gwVVF4Wm8tODJfaGt3NFRSTl9QTWFpaXo3ZEVLSE9yMzU5Ti1KV2ZhQXprdVdaLTJwYWRWdnBsazRnWC1RRWRuV0ZlbGdOcU5XWEZlbkVvS2Vwb3RvazllYkhtU1B5Nms?oc=5",
+      "source": "深潮TechFlow",
+      "pub_jst": "01/01 11:30 JST",
+      "pub_epoch": 1798770633,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
       ]
     },
     {
@@ -154,6 +172,24 @@
       ],
       "tag_ids": [
         "BOJ"
+      ]
+    },
+    {
+      "title": "2026年、米国株式市場は過去4年間で最低の成長率を記録するだろう。 - Vietnam.vn",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ILUlmZV9ETGp6ODlfdjBfYlZXUFdOQlhWakJsaEplMVdHQ0Y2aXB6SXRPZC1NYlZMc09CbklpLUluNnVvREdvSzZsQlN6MWVSWGVqMEx5TnQ0RGhVRWV6a0NIcWRFSFV4cHI5Y1Q0T2ZHdUhTQXdVTDZn?oc=5",
+      "source": "Vietnam.vn",
+      "pub_jst": "01/01 10:58 JST",
+      "pub_epoch": 1798768735,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
       ]
     },
     {
@@ -190,6 +226,42 @@
       ],
       "tag_ids": [
         "USDJPY"
+      ]
+    },
+    {
+      "title": "ストラテジストが円高方向に予想修正、日銀とＦＲＢが政策姿勢明確化 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZnU3X1ZvQkJROVJucUx0VTNEaWJUVUNKSFV6NHF5XzloODNnX0pMRm1PRzN6M1pfYmZRM2YxbWFselhidGtaVXdGeXBKVENid3VHUXJXYVI4NlBlN0trSXEtbDBBbkR0WlZhTFZOdVIwalRBTDVVQVV3ZHh4YnJxdm1SeWNlMnM?oc=5",
+      "source": "TBS NEWS DIG",
+      "pub_jst": "01/01 10:33 JST",
+      "pub_epoch": 1798767219,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "BOJ",
+          "label": "日銀"
+        }
+      ],
+      "tag_ids": [
+        "BOJ"
+      ]
+    },
+    {
+      "title": "米国株が年末最終日に4日続落、台湾指数先物の夜間取引は509ポイント急落 TSMC先物は2140ポイント割れ - BigGo ファイナンス",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5ReWgzZllWUGxNTlJRYnI3bHV5MldhRElNcDFFdmR3enpDOEpJdHluY0tpRDVTeU5mNUlXc2Q2UUNPOHFKZFVGRzFlSWxHQ2ZfZ3pBdUliblJmdFp4TmVLNzlkLVBSa25NZjJOQmNtTEVqOTUt?oc=5",
+      "source": "BigGo ファイナンス",
+      "pub_jst": "01/01 08:55 JST",
+      "pub_epoch": 1798761300,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
       ]
     },
     {
@@ -231,6 +303,60 @@
       "tag_ids": [
         "USDJPY",
         "FED"
+      ]
+    },
+    {
+      "title": "FRB利上げ「あと数回」必要、インフレ抑制へ－セントルイス連銀総裁 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONWo5eFpZOWFFdWtteWVsR1RFZlo0anY1SGdqaGk2cTdLbXVvLTNDSlhDYTJlQ0xiYXRTRk5DcmNSQnJCeFFqT0lmQjBQRlZaSTNPNVIzRFI0eFZQZG5iT25faUZnUUhvZjk0Y0JqYlhmajVNcHRnb05hWHF6SGQ0eE9pWE5hSVk?oc=5",
+      "source": "TBS NEWS DIG",
+      "pub_jst": "01/01 08:00 JST",
+      "pub_epoch": 1798758000,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "FED",
+          "label": "FRB・要人"
+        }
+      ],
+      "tag_ids": [
+        "FED"
+      ]
+    },
+    {
+      "title": "【独自】日銀の９月利上げ示唆で介入 米国、植田総裁発言を評価 - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1cGtDRW55NmJlYkxlakFtU1pnUmlzZHYzVHJodGo2U01PMnBGczNBZmZLd25SdFRiTVg1a2lRV1FNQ0FKVi1sT3AzZ1JUaGpGRHVkRWMtTlpnZw?oc=5",
+      "source": "山陽新聞",
+      "pub_jst": "01/01 07:30 JST",
+      "pub_epoch": 1798756200,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "BOJ",
+          "label": "日銀"
+        }
+      ],
+      "tag_ids": [
+        "BOJ"
+      ]
+    },
+    {
+      "title": "【写真・画像】エヌビディア、緊急時体制 ＣＥＯ不在でも事業継続 | | 全国のニュース - 佐賀新聞",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBURHdsZlBkWjFJMGdHTEg1Rm1fal9vYnY5UFI0THpTM2NTazBWR1Z6Sm5OQ3ZxZHNMMHFsUVc2Nk9JMzV6a3ZTcjNLNDJpc1dfV2psREY1LWlfVkxfNWh2UlVYTzA?oc=5",
+      "source": "佐賀新聞",
+      "pub_jst": "01/01 07:25 JST",
+      "pub_epoch": 1798755910,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
       ]
     },
     {
@@ -293,21 +419,39 @@
       ]
     },
     {
-      "title": "【写真・画像】日銀、政策金利１・５％へ 物価抑制、３１年ぶり高水準 | | 全国のニュース - 佐賀新聞",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0wV0p1a19UV3dEdEh3NDhQeVZzR3d2cjlVWXpBWFQwalZxY3k3bzJyYzk5VTMxR0hiY3FMaGE2a0xqX2tTdmpOcUxqOWd3LVJ0Nm5TVU9QUUxna0ItaFE?oc=5",
-      "source": "佐賀新聞",
-      "pub_jst": "01/01 06:14 JST",
-      "pub_epoch": 1798751672,
+      "title": "エヌビディア、緊急時体制 ＣＥＯ不在でも事業継続 - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9RY3VPSU4yOE55WnI1aEZheUVSYXktZjFVY2NNRjBHQVJrUlp1WlZucEllcUl2SjFocU5KRml2NHdkc0RpVURoSmhyejRwbE1zMkxmbGFuSEFYSFBhY25nVzR5TDAzZ25ySWQ4?oc=5",
+      "source": "山陽新聞",
+      "pub_jst": "01/01 06:23 JST",
+      "pub_epoch": 1798752180,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
         {
-          "id": "BOJ",
-          "label": "日銀"
+          "id": "SHOCK",
+          "label": "突発ショック"
         }
       ],
       "tag_ids": [
-        "BOJ"
+        "SHOCK"
+      ]
+    },
+    {
+      "title": "エヌビディア株、一時１４％急落 - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqbHViYkFRbWg0LVdVemZZblpHWnhEMlJOTl9MM2R5QmlqdDhoWnpnaFA1MWdubmhPTEZ6SVVTekdSVkxCMnJTUEMzX2dtSDYteHBGbDRkQkRwbkEweklPNGRHNzhpZWdualN6dmhYUnFQZTA?oc=5",
+      "source": "山陽新聞",
+      "pub_jst": "01/01 06:22 JST",
+      "pub_epoch": 1798752139,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
       ]
     },
     {
@@ -388,21 +532,21 @@
       ]
     },
     {
-      "title": "日銀総裁、１２月の利上げに含み 物価上昇「警戒怠れない」 - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9SUkgxODBvdkY5QjZGQ3JCQTduMXZMUEVHc29tdnpIU2xrQmJDcFFvTlhJejJCNFdMekRyNl9FMGZGWWZNX1dFUnRwUTNtVE9GYzhqR2xCWC1uX0NWeHBXQ3MxVHJTVVE?oc=5",
-      "source": "山陽新聞",
-      "pub_jst": "01/01 03:51 JST",
-      "pub_epoch": 1798743107,
-      "severity": "INFO",
-      "severity_label": "速報",
+      "title": "フアン氏復帰効果、早くも息切れ－ナスダック先物とエヌビディア急落 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HZDFzanB0bk5BNFhVMkRhVkZEWVNNb1V6QVZlc1RKdk5JUGI0bFJCeTlWMHQzQlhnWkZVdFpzY3RWNXY5UDZYeVluamp5OFQ3cnZjUFJYendqa0ozVGlnNVpRWWc1NU5JN19MdkZXM1YtR01KQmQyWU9uUlM?oc=5",
+      "source": "TBS NEWS DIG",
+      "pub_jst": "01/01 02:22 JST",
+      "pub_epoch": 1798737745,
+      "severity": "WATCH",
+      "severity_label": "要注意",
       "tags": [
         {
-          "id": "BOJ",
-          "label": "日銀"
+          "id": "SHOCK",
+          "label": "突発ショック"
         }
       ],
       "tag_ids": [
-        "BOJ"
+        "SHOCK"
       ]
     },
     {
@@ -447,24 +591,6 @@
       ]
     },
     {
-      "title": "物価上昇率、「おおむね整合的」 日銀総裁、デフレ脱却１４年越し - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54QkNjWGNTTXllbHo4X1BFSktuZjJMTHY5bzdMS1AtTUlmdEJ2bTlRb0s3d1M0TzA2N3lvNU0zQXc2RXRWQ1V2LWlBTU5vRzBpWWJBdHNtUlFncGg0U3RWOFpNSzF0eHIxd0ZiVzdOeERhWExRTXY2T2VTTW1EVUE?oc=5",
-      "source": "山陽新聞",
-      "pub_jst": "01/01 01:04 JST",
-      "pub_epoch": 1798733042,
-      "severity": "INFO",
-      "severity_label": "速報",
-      "tags": [
-        {
-          "id": "BOJ",
-          "label": "日銀"
-        }
-      ],
-      "tag_ids": [
-        "BOJ"
-      ]
-    },
-    {
       "title": "【インタビュー】特殊メイクアップアーティスト、株式会社メイクアップディメンションズ代表取締役 江川悦子氏 - 日本銀行ホームページ",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBNRTJtTVJETElxTk1sRG51SENNajc5TmN1QnN6TWJtSlB4cDlJeURQZ0kyQVRETWMycGFUbFgzMkJKWlZseDBtVHBycDFGUGpxN19tQ0lINjVKdEZ2T19BS19ib2NVbWFLalhtY1l3?oc=5",
       "source": "日本銀行ホームページ",
@@ -483,6 +609,24 @@
       ]
     },
     {
+      "title": "エヌビディアの時価総額2.5兆ドル消失、4位に後退 過去データ：同様の急落企業は多くが翌年反発 - BigGo ファイナンス",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0xUmVSeVBiSmoxN2QzQXBHbS1SNmQ4dlVsVU43R2JVd2JfazFoWmpVbFhLTGtaZW5wRk43RkoyblU1WU83aDI4czFlcTdfYVdFei0tOXVJUThMb1V1Vk5VZ1IzUm91LWRqRFBTNEx0UDBlOHF2?oc=5",
+      "source": "BigGo ファイナンス",
+      "pub_jst": "01/01 00:05 JST",
+      "pub_epoch": 1798729500,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
+      ]
+    },
+    {
       "title": "A Hawkish Fed Means You Should Make This Trade Before 2027 - Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTUFHYm01Y1lxVWlaX3NMMjJ2YnlwOEVfRzRwNWNxazN5UU1wUUFWSi0td1ZyWVAtUnF6aXJuWUQyR0hsQ3h6a3pKZGhkZmkyQmFEdlpvWHVEUVRZYUdhaVVORVAyaDhDZk1TYjZReVB3Y3QybTM5QUR1SzNUMTRIaHRxM3EtdUZyLUE4QlRIbDdiLThIcjZhZ05n?oc=5",
       "source": "Yahoo Finance",
@@ -498,6 +642,24 @@
       ],
       "tag_ids": [
         "FED"
+      ]
+    },
+    {
+      "title": "【写真・画像】日銀、利上げ１・５％に 今年３回目、３７年ぶり | | 全国のニュース - 佐賀新聞",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0wNTAySVJOS0N6UkJBcVNNVDBvdHZnZWFxMmdGZ2FaSTVxaF9lcG5jdHZWRDR6aGE4eEdTUVkwTnU4RFJXQjV3cEJqT1hFbTZTTERzWm0yQVZjakY5UHRZcmhtNzc?oc=5",
+      "source": "佐賀新聞",
+      "pub_jst": "12/31 23:11 JST",
+      "pub_epoch": 1798726305,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "BOJ",
+          "label": "日銀"
+        }
+      ],
+      "tag_ids": [
+        "BOJ"
       ]
     },
     {
@@ -529,6 +691,24 @@
       "source": "BigGo ファイナンス",
       "pub_jst": "12/31 20:25 JST",
       "pub_epoch": 1798716300,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "USDJPY",
+          "label": "米ドル・為替急変"
+        }
+      ],
+      "tag_ids": [
+        "USDJPY"
+      ]
+    },
+    {
+      "title": "FX Daily Snapshot - MUFG Research",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5WaER6akFoVXJOaHpVSm9GdHlmSEVZQ0NZR2VIOERZcFN4b285d2pvX0o4cXpRb0xjbGw0T2xfaGxGczA4N3BrWjZvZTJPSUh1VUNqbjFLSjVuc0l1RXlRUHNNUm5SNjhtQi1GLUgySjA4cG9EdkE?oc=5",
+      "source": "MUFG Research",
+      "pub_jst": "12/31 16:47 JST",
+      "pub_epoch": 1798703239,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
@@ -647,191 +827,6 @@
       ],
       "tag_ids": [
         "FED"
-      ]
-    },
-    {
-      "title": "Gold and silver extend losses as hawkish Fed minutes sink Wall Street, crude oil tumbles – Kitco PM Report - Kitco",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSC1XNFFvZ29FZE15a3FsUWpQeTI0VTBGTDZuaXRjUWpEOEx4NTV2S0QteXpNMGt3UzlGUmE2T1Blcms5ZWhGSjVrdzJWS25FbU5mY0dxMWR0REZlRF9TWmlrQ3BIaEJrN080U0Q5c2VVZTJ4UkpGQkFYZFlsRmRucmlZd1N5T3BYYVNrNkJYeG1wMEp0OEhLcmNudmZ3YThhc09OYmN5WUhCUUE2VTREbmJTZjFod24xTFE?oc=5",
-      "source": "Kitco",
-      "pub_jst": "12/31 06:43 JST",
-      "pub_epoch": 1798667028,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
-      ]
-    },
-    {
-      "title": "ドル円、１６２円台前半に下落 介入に神経質に 議事録は想定通りタカ派＝ＮＹ為替概況 - - みんかぶ FX/為替",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5oSk5mMldxbGZrd2hQeUVDLWlUejdjclR3aHVmTE9wNDVZZW5SWGFsbllZRkUwOWxiQTNYMjVLa2UwalNKbEZnaA?oc=5",
-      "source": "みんかぶ FX/為替",
-      "pub_jst": "12/31 06:35 JST",
-      "pub_epoch": 1798666510,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "USDJPY",
-          "label": "米ドル・為替急変"
-        }
-      ],
-      "tag_ids": [
-        "USDJPY"
-      ]
-    },
-    {
-      "title": "ＦＲＢ、大多数が27年の追加利上げ必要と判断＝12月ＦＯＭＣ議事要旨 | ロイター - Reuters",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWGRrUGpwTWZPQ1U2SDlvV2R0Nmp0V29vMFhtWVhFVmpxaW1lZG00bnRLVEc5VUVXOVNYWFlXeTRoVWlMaVVCeUs3Z2tkSjJVclBqSTYtLWZDTS13VHpMZ0Mwajd2NGlnMmtSSlNzd1ZaX0pCekFSLVE4a2FZMldPN1VOT3Z1Sml2a3plbC1MX3ZibXdqUWZTbHVYaw?oc=5",
-      "source": "Reuters",
-      "pub_jst": "12/31 05:52 JST",
-      "pub_epoch": 1798663948,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
-      ]
-    },
-    {
-      "title": "Hawkish Fed minutes reinforce case for more rate hikes (US10Y) - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaXFSSUFXOFM5bnVrOFZTWFV2dFRBZWpzTk1fc194R3NkUzhhdi02OXFmazZSNk1tVnR1TXRVVU10Q0lCcmltTmxWZzUxVW94bGQxVlpOb1F6SVhLb0wyLTdMQVBxbndVUjBnM09UcDhGN0ZERnNFNzF0Um1xcUtmTFFtVTZ5dUE2clhtUUVLbUVlal8zVFVB?oc=5",
-      "source": "Seeking Alpha",
-      "pub_jst": "12/31 05:19 JST",
-      "pub_epoch": 1798661999,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
-      ]
-    },
-    {
-      "title": "年末 ４１年ぶり円安水準 １６２円台半ば…協調介入効果 限定的 - 読売新聞",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Xb19lQ0xUa25vQjQ3NUtOc1ZMUGJpRkJuaEl4anBwOUFhbHJhdWM4OEp4QjdpYkJOMmdvTW1pblJ5UkNjRElPNGJ2ZnBBQ0ZQbTc3N0lkbjhUZ3R6MHdkWllHLWw?oc=5",
-      "source": "読売新聞",
-      "pub_jst": "12/31 05:00 JST",
-      "pub_epoch": 1798660800,
-      "severity": "HIGH",
-      "severity_label": "緊急警戒",
-      "tags": [
-        {
-          "id": "USDJPY",
-          "label": "米ドル・為替急変"
-        }
-      ],
-      "tag_ids": [
-        "USDJPY"
-      ]
-    },
-    {
-      "title": "27年「投資戦略」左右する米金利の2つのシナリオ、FRB利下げ転換“7つの要因”と四半期ごとの資産配分術 - ダイヤモンド・オンライン",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB2anJXeGllVEItUklLUGFOSGZOQWpjN3ZveTcwekI1OFNpVnhWZk1jVDdzRGhWbTI0ZkRUVEJqTVp1ZnVuRkhDMXU3OUo?oc=5",
-      "source": "ダイヤモンド・オンライン",
-      "pub_jst": "12/31 04:30 JST",
-      "pub_epoch": 1798659000,
-      "severity": "INFO",
-      "severity_label": "速報",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
-      ]
-    },
-    {
-      "title": "日銀の利上げだけでは金融正常化は終わらない、異次元緩和“負の遺産”と「量的引き締め」を急ぐべき理由 - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1XSkZXdGoxRkpvcW9KX3A5eWxCQUUzMW9wZU4tOEFveG9pLV9VMGNqQ2FYbEtaUkYtM0pzLWhpVDRjdUJMT0NjMVBoV0FVb0ppRWtzWGthbGpJLUhUWFVOc21mZnpNOE1weTJ5akdUSnpLcFgzcjJTbmVRQm9zZmc?oc=5",
-      "source": "Yahoo!ニュース",
-      "pub_jst": "12/31 04:12 JST",
-      "pub_epoch": 1798657936,
-      "severity": "INFO",
-      "severity_label": "速報",
-      "tags": [
-        {
-          "id": "BOJ",
-          "label": "日銀"
-        }
-      ],
-      "tag_ids": [
-        "BOJ"
-      ]
-    },
-    {
-      "title": "ドルに買われ過ぎ感 ＦＲＢの利上げ期待も行き過ぎの可能性＝ＮＹ為替 - みんかぶ FX/為替",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9WWm9DUVM3R2JhTEs3elBfeWFRdTV1TmhTZnVUQUdPQ3N0WE82ZUlkb1EzdkdGdWY1YzdFbW11LWUwUHVkUnJudg?oc=5",
-      "source": "みんかぶ FX/為替",
-      "pub_jst": "12/31 01:59 JST",
-      "pub_epoch": 1798649951,
-      "severity": "INFO",
-      "severity_label": "速報",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
-      ]
-    },
-    {
-      "title": "米 キューバ攻撃受け円急落 一時1ドル＝163円に迫る（テレビ朝日系（ANN）） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Hd0ZIN0NNWFdXZTFjSWVGZEtJcm9VZl82dU9kS0xsdk4tQXZsSFd5ajh2NU9SbGlRVUMtV3ZDUXpoXzVPRXVvX2lwbC1BR0p4V05sa0t0Y0hBTnBCQTRNNTVKS0NlNnY4MURqcGpDdTlRZi1NeWZRYk1Fb0lKMjQ?oc=5",
-      "source": "Yahoo!ニュース",
-      "pub_jst": "12/30 20:31 JST",
-      "pub_epoch": 1798630260,
-      "severity": "HIGH",
-      "severity_label": "緊急警戒",
-      "tags": [
-        {
-          "id": "USDJPY",
-          "label": "米ドル・為替急変"
-        },
-        {
-          "id": "SHOCK",
-          "label": "突発ショック"
-        }
-      ],
-      "tag_ids": [
-        "USDJPY",
-        "SHOCK"
-      ]
-    },
-    {
-      "title": "JPY/USD: Yen’s Sudden Spike Puts Traders on Alert for Intervention - Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNmVaYWdlTlBwTUE3SFZ2ei02aUFmTmlYam54RmdRN1dfRXZUOEdwNVhwc0E5RmNXT0JxNWUtcjNiVURZN0h5RHRya0VqUTRZNkZ3eDNPMXFERGUzLVlMZW55YnpfN0NqeEdiMmpyQjBwcWxzV3dreVhtd200TWtZbjdEUFlyOWFlcF9RUkJRTGxEeURqREFrZnBaZk1EUkFoMVNVX0sxZlEwRy1k?oc=5",
-      "source": "Bloomberg",
-      "pub_jst": "12/30 19:07 JST",
-      "pub_epoch": 1798625278,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "USDJPY",
-          "label": "米ドル・為替急変"
-        }
-      ],
-      "tag_ids": [
-        "USDJPY"
       ]
     }
   ],
@@ -7614,6 +7609,21 @@
     }
   },
   "recent_history": [
+    {
+      "assessed_at_jst": "2027-01-01T16:09:46+09:00",
+      "trade_date": "2027-01-01",
+      "run_kind": "MONITOR",
+      "decision": "GO",
+      "stop_flag": 0,
+      "total_score": 18,
+      "calendar_score": 0,
+      "vix_value": 17.69,
+      "vix_score": 0,
+      "atr_ratio": 0.89,
+      "atr_score": 0,
+      "news_score": 18,
+      "outcome_max_adverse_pips": null
+    },
     {
       "assessed_at_jst": "2027-01-01T15:59:49+09:00",
       "trade_date": "2027-01-01",
