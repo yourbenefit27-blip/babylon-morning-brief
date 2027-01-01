@@ -1,12 +1,12 @@
 {
-  "generated_at_jst": "2027-01-01T16:20:28+09:00",
+  "generated_at_jst": "2027-01-01T17:38:53+09:00",
   "instrument": "GOLD (XAUUSD)",
   "current_year": 2027,
   "current_month": 1,
   "current_month_key": "2027-01",
   "latest_status": {
-    "assessed_at_jst": "2027-01-01T16:20:03+09:00",
-    "assessed_epoch": 1798788003,
+    "assessed_at_jst": "2027-01-01T17:38:50+09:00",
+    "assessed_epoch": 1798792730,
     "trade_date": "2027-01-01",
     "is_trading_day": false,
     "is_market_closed": true,
@@ -24,9 +24,9 @@
       "元日・年末年始（GOLD市場休場）"
     ],
     "vix_value": 17.69,
-    "vix_prev_value": 17.39,
-    "vix_change_pts": 0.3,
-    "vix_change_pct": 1.7,
+    "vix_prev_value": 17.0,
+    "vix_change_pts": 0.69,
+    "vix_change_pct": 4.1,
     "vix_is_shock": false,
     "vix_score": 0,
     "vix_status": "CLOSED",
@@ -182,11 +182,11 @@
       ]
     },
     {
-      "title": "日銀が37年ぶりに年3回利上げへ、植田総裁下では7回目－短観も堅調、欧米中銀でも政策金利引き上げの波 - TBS NEWS DIG",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeHFYRHNzV1BrRDc4VXRMdXhUZ0JOVV9fNms2NEJ0MTBQUkVrcUM5R0Z5ZklQcUZYZElVdUh1dTRlNEVIQmFNX1dOYko1Y3EtZ0ZVNUVkbUgtSVpwUnd6aEwxOUlMa3BIZG9VMEc2dTRTTVZzX3czUXFHNDA0QTNwRjNtRDhMQkk?oc=5",
+      "title": "ストラテジストが円高方向に予想修正、日銀とＦＲＢが政策姿勢明確化 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZnU3X1ZvQkJROVJucUx0VTNEaWJUVUNKSFV6NHF5XzloODNnX0pMRm1PRzN6M1pfYmZRM2YxbWFselhidGtaVXdGeXBKVENid3VHUXJXYVI4NlBlN0trSXEtbDBBbkR0WlZhTFZOdVIwalRBTDVVQVV3ZHh4YnJxdm1SeWNlMnM?oc=5",
       "source": "TBS NEWS DIG",
-      "pub_jst": "01/01 10:43 JST",
-      "pub_epoch": 1798767831,
+      "pub_jst": "01/01 10:33 JST",
+      "pub_epoch": 1798767219,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
@@ -197,6 +197,29 @@
       ],
       "tag_ids": [
         "BOJ"
+      ]
+    },
+    {
+      "title": "本日1月1日の金価格：新年最初の日に急騰。 - Vietnam.vn",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRzVDRGZzMnNvak1ZOXJEYjJBdDQ3QlkyN1k5dThzcnVzNzBRUC1SSHgzY2x0cWtuOEx5X2xPWV9xRjI5QVIwQXNZZU5QYmJHQjJEU0NidUpzTnV5NE5uU05UaFQ3aVFXc0pfUHhaMkxuOTBBZTF5N0pZb0J1Z2kxejVjNzRvWVE?oc=5",
+      "source": "Vietnam.vn",
+      "pub_jst": "01/01 09:45 JST",
+      "pub_epoch": 1798764300,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "GOLD",
+          "label": "GOLD・金"
+        },
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "GOLD",
+        "SHOCK"
       ]
     },
     {
@@ -359,6 +382,24 @@
       ]
     },
     {
+      "title": "Materials Down as Copper Spike Offset by Gold Weakness -- Materials Roundup - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeDBZc0xPSzIxZm9lMS1UZUkxSkdGTzNsNkJzemE4UmxsSHpYaHFTREZMS005V3czblVqNTdjYXRSSURtMThqN29qTl9KRVRKNU93SlhQZEFBbTU3NWxkdFEtVU9Cd2E1Rll0a3AxdTBlWHJuV2wxX29hZFpzNXZLV2hBVmwwODBXTEU2QnYwVFNYcmYxZFpHaVFVZ3NpZksteERhRHZETmpDUnFI?oc=5",
+      "source": "Moomoo",
+      "pub_jst": "01/01 07:39 JST",
+      "pub_epoch": 1798756760,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "GOLD",
+          "label": "GOLD・金"
+        }
+      ],
+      "tag_ids": [
+        "GOLD"
+      ]
+    },
+    {
       "title": "【独自】日銀の９月利上げ示唆で介入 米国、植田総裁発言を評価 - 山陽新聞",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1cGtDRW55NmJlYkxlakFtU1pnUmlzZHYzVHJodGo2U01PMnBGczNBZmZLd25SdFRiTVg1a2lRV1FNQ0FKVi1sT3AzZ1JUaGpGRHVkRWMtTlpnZw?oc=5",
       "source": "山陽新聞",
@@ -413,11 +454,29 @@
       ]
     },
     {
+      "title": "米インフレ懸念再燃でドル高が継続 ドル円は再び１６３円台をうかがう展開＝ＮＹ為替概況 - - みんかぶ FX/為替",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE45aW8tandMRmVqTjJkTi1MdzdYbkNsWE5SQTBidndRWkJuWWNfOVpZbWpDbURYalNHaUlEQ2FsN1lkMTJxSnhkQg?oc=5",
+      "source": "みんかぶ FX/為替",
+      "pub_jst": "01/01 06:35 JST",
+      "pub_epoch": 1798752911,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "USD",
+          "label": "米ドル・金利"
+        }
+      ],
+      "tag_ids": [
+        "USD"
+      ]
+    },
+    {
       "title": "米ＦＲＢ、０・２５％利上げ決定 ２会合ぶり、２７年は２回を予測 - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsUDhjb09uRXRNSk1oS1pVVWdobE45ZU92Z2RMQXptcTlNeWpZZUdlWTRyd3FYNzVvcjRsM2F4enE3ZURMN19JVHFnZmt6WXpDWHdfSXNWTm44UFU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQb3E0TW8wWXNjZU1KSV94SGZtZmR0RVR4T1A5cmY5YnFXelkxeUZfYnY3ek9UaHRObWNzY0E4ejZXR0swb0V5dFlLUGNSOW5FdXJLZEpTNFNLZGJTTnNMQUZqaTV3T0I5czFrU3dMd1c4SUVsaHBrallnY20wcW5SUEQ0eGNWZDBm?oc=5",
       "source": "山陽新聞",
-      "pub_jst": "01/01 06:56 JST",
-      "pub_epoch": 1798754175,
+      "pub_jst": "01/01 06:33 JST",
+      "pub_epoch": 1798752834,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
@@ -428,29 +487,6 @@
       ],
       "tag_ids": [
         "FED"
-      ]
-    },
-    {
-      "title": "＜画像2 / 4＞株価暴落のリスクを抑える金(ゴールド)への資産配分を考える - ウォーカープラス",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0yX3BmMUIya3VBQXB4QjR3S3lFS2JwSlZBc0ViSTVLSzZDdmFwZUVsYXAyakw4aWQ4ZWRPczNnejdkNE92NzVkWl9KS1U1RS1CRFNnX1lkVGFYNW5FaGg5YUJCWnczQmRnOWhDZ3NB?oc=5",
-      "source": "ウォーカープラス",
-      "pub_jst": "01/01 06:47 JST",
-      "pub_epoch": 1798753660,
-      "severity": "HIGH",
-      "severity_label": "緊急警戒",
-      "tags": [
-        {
-          "id": "GOLD",
-          "label": "GOLD・金"
-        },
-        {
-          "id": "SHOCK",
-          "label": "突発ショック"
-        }
-      ],
-      "tag_ids": [
-        "GOLD",
-        "SHOCK"
       ]
     },
     {
@@ -490,6 +526,24 @@
       ]
     },
     {
+      "title": "2027年ドル円相場は「150円～160円台前半」が続く、インフレ期待2％定着で円安が“常態化” | 為替ウォッチ - ダイヤモンド・オンライン",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBYNzhWQ19oQ0NjY1dtRjNCdGFFOVlVR3FtaEI3SXEzOFNwVlIzT2FlWHhVQUtwdmxlaTE2RmhxbmQ0emVKQTlLMFNZOTE?oc=5",
+      "source": "ダイヤモンド・オンライン",
+      "pub_jst": "01/01 04:30 JST",
+      "pub_epoch": 1798745400,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "USD",
+          "label": "米ドル・金利"
+        }
+      ],
+      "tag_ids": [
+        "USD"
+      ]
+    },
+    {
       "title": "Precious metals market report will not be published on Friday, Jan 1 - Reuters",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
       "source": "Reuters",
@@ -508,11 +562,11 @@
       ]
     },
     {
-      "title": "日銀総裁、物価上振れ警戒 ２％到達でも「課題多い」 - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4ydENNUHF3LTltQTVxVlZtVGY0OXJCWlZHZXdmdzFZVUg1YjZpZ2tmLUt3ajJwVFpJT0RFNld1MzhnVFpiREhncDFuMnlwVnRFNzRxN1ozRUwzZlRqN0E0Sjl3ZS1id1FFRlJJZS15MlZ0am01LWNsMzFBdTQ?oc=5",
+      "title": "【独自】日銀、今月の会合で利上げへ ペース加速、１・２５％に - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQmtHZngtRkljT2ZHVlZOd3VDZ2JYUDB1REIwX1NwMkI1cG9DQ05WeDhaZTZZX1BkdnZmREZUX1MyczBUNHAyRDRjWVhxS0x4V1RXQ0ItVm50SXVLR3RXN2RLODRYY09zNU8wZkg0ZUQtdllPdXJ5Zm5oUGpxMWF1bnAyRVlmdlEt?oc=5",
       "source": "山陽新聞",
-      "pub_jst": "01/01 01:50 JST",
-      "pub_epoch": 1798735832,
+      "pub_jst": "01/01 03:13 JST",
+      "pub_epoch": 1798740830,
       "severity": "INFO",
       "severity_label": "速報",
       "tags": [
@@ -523,6 +577,29 @@
       ],
       "tag_ids": [
         "BOJ"
+      ]
+    },
+    {
+      "title": "米年末相場急落、ダウ一時600ドル安 イラン再攻撃報道で原油6％高、FRB追加利上げ観測も重石 - BigGo ファイナンス",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1tYmZWdWNyU2xOcjEtRkg4V2NINk5RUGx3ajdjNjNuV2ZPR2xPcXdLeFNDYTJraU9vWDU4Z05FV3RsUFVTakJFa2FDZmtDUXVqNFR5aERBN0Z2bUw4UnA4WVc4ZU5SZU5wMEVyZENacGxWQmNX?oc=5",
+      "source": "BigGo ファイナンス",
+      "pub_jst": "01/01 01:55 JST",
+      "pub_epoch": 1798736100,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "FED",
+          "label": "FRB・要人"
+        },
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "FED",
+        "SHOCK"
       ]
     },
     {
@@ -603,29 +680,6 @@
       ]
     },
     {
-      "title": "Gold price outlook 2027: Is a recovery possible amid hawkish US Fed signals, or should investors brace for more losses? - Livemint",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPSTl5eEJjaHRoWWlBLVItYlJFRk5QQW5DVWVRTnBKd0ZaNDdvZ3p5b20yNGhmZFRQbzBUNElVWE9vU09oQldzY3pyUXl6MlFoMDVGOGM5RXFqV2VWNTQwSEw4S0p5XzV0OFoxMVdVVk5qblEwcWZQaC1Xd0x5MEQ5Wk1LREg1MXBOaThHN0pTVnlBUnZlZ0plbXExcnNGQmdrT3BoNk0tNXkyOXVlRmVXRG9mMW9abmdjVjhQaFZfV3RmTG5OVUUzN0E0OHFIR2lYcmZhQlVwMk5lT2hCZERsTTQ1TE9HU2JrYmNwb01qU1dOZTNOZXo1NVA1aEs2b18yYlE0M0lHc1JPZXM30gGSAkFVX3lxTFAxZUJkeV9HLWxUaEdCc1NCamNFT1JReXVyTWVZeUVzRG0wdGpSRWM1M0l2dGlNdDFJVjVCWEpXXzk0SWVRLVRxemVSX0xGZ0dKZjdPTVpMUU1MNzdzV1p4dEE5ellPNVh6T05vVFZmOEhST1d6NWpYMlg0SXB0bGlVRWlKcnNyMEZIVzNEeEVFd2sxWVNQRHNTcHJRQTJON0hFZmF5YmU5ekFITk9PdVFGLUJUQ2JGb3hDdTZ0S29rMWxDVTY5SHQxWFdGUW1RMFBHLXVtZVh2eEJEdXh3bGxsc0pwb3cxdjAwVzI1U0FCOEJkQVpyWE9vQWNSRWVJRFVTOFExTElaeUZ6VEZnTWpJb2c?oc=5",
-      "source": "Livemint",
-      "pub_jst": "12/31 21:55 JST",
-      "pub_epoch": 1798721728,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "GOLD",
-          "label": "GOLD・金"
-        },
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "GOLD",
-        "FED"
-      ]
-    },
-    {
       "title": "ドル円162円台で大晦日の薄商い、米金利高と介入警戒が交錯 - BigGo ファイナンス",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA3WFltVEdCRERWblUwSXFHVlduTFZYSEVxZzRqa2hFVGVzS2cyU08xU0FNVEszUlZVMXFxTEVCQURIWXY1YzhtQlZmWERONHN4MkdIcXIzR2I1STBVaC1PU2V0WEV0OENJUzVlY0FfYlMzVHZ6?oc=5",
       "source": "BigGo ファイナンス",
@@ -659,42 +713,6 @@
       ],
       "tag_ids": [
         "GOLD"
-      ]
-    },
-    {
-      "title": "資源国通貨が堅調、銅相場急騰や原油高で＝ロンドン為替 - みんかぶ FX/為替",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5SbHI2TlB6NTY3MWpabE5Od0t0WjFBcnpNck9iSGNVcERadmRTNHBQTGZYMTZBNHpDdkhiQm5sT04xSG14ODN1bQ?oc=5",
-      "source": "みんかぶ FX/為替",
-      "pub_jst": "12/31 16:21 JST",
-      "pub_epoch": 1798701671,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "SHOCK",
-          "label": "突発ショック"
-        }
-      ],
-      "tag_ids": [
-        "SHOCK"
-      ]
-    },
-    {
-      "title": "『為替介入とは何か 200兆円規模「外為特会」が生まれた謎 (集英社新書)』のレビュー 服部孝洋 (watahiro0さん) - ブクログ - Howl.Link",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZaXZKOV9hUVB0MEVrRGpIR293R1FUZXZyelBVMVpxcE8yS2lvMHY0REFsTE5Daks5TFZ3?oc=5",
-      "source": "Howl.Link",
-      "pub_jst": "12/31 16:15 JST",
-      "pub_epoch": 1798701318,
-      "severity": "HIGH",
-      "severity_label": "緊急警戒",
-      "tags": [
-        {
-          "id": "USD",
-          "label": "米ドル・金利"
-        }
-      ],
-      "tag_ids": [
-        "USD"
       ]
     },
     {
@@ -741,24 +759,6 @@
       "tag_ids": [
         "GOLD",
         "USD"
-      ]
-    },
-    {
-      "title": "The Federal Reserve's Hawkish Pivot: AI Drives Up Inflation, Intense Long-Short Battle for Bitcoin in 2027 - Moomoo",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQenlVTXVZRWpGM3ljTVpQLXk5WWs1MnQ2WDROWURPUkdNTG9wWGRSZjl3M09hNE1nalk1V01jVFY0dE1Qc2pKVnlBMHNQQmVEaS1oUkFVMG9Sa0ZiY0VVRmctbENhWG95TkZQRHROb1A4R1ZpNWdTN202OFpCNGhQNEtmQmx5WlB0aWkzbVJKT3FUWHd1b2JpX0N4VWJfY2E1MFQyZA?oc=5",
-      "source": "Moomoo",
-      "pub_jst": "12/31 14:05 JST",
-      "pub_epoch": 1798693500,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "SHOCK",
-          "label": "突発ショック"
-        }
-      ],
-      "tag_ids": [
-        "SHOCK"
       ]
     },
     {
@@ -816,21 +816,21 @@
       ]
     },
     {
-      "title": "NY円、162円台前半 日本政府の為替介入への警戒感でドル売り優勢に（写真・画像 1/1） - イザ！",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ2JPUGdqMEJ0RUdxQ1VBWEJCVzZEcEN3c3FRN01sc2ZfM1F0cnNQM0FvSDRXUXJKSHA0SmxuOERXOUt6WkRVcld5SnFtMG0yeWttS19vbGhPRjc1dng3VFBaZUlBcEtXcVpnNjJRbDRua29QRHR6Y2hLTm5reVdRVVF3d2IyeE1fNDlDZjRZVk1tRlpBd2pOM0g0WjVvZG96?oc=5",
-      "source": "イザ！",
-      "pub_jst": "12/31 08:15 JST",
-      "pub_epoch": 1798672536,
-      "severity": "HIGH",
-      "severity_label": "緊急警戒",
+      "title": "〔展望2027〕日銀利上げ局面終了が視野、長期金利は3％付近を天井に後半低下へ - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQVozckpHSUUzWVdMRlh4QUxLNG1yTXVMMlNDUUpzQjk3emFsMk1Gcnh4dWxPRHVGajRnTThvY2M3V2hyaHNzalVEeS1UWVJrT1FzQ2FJQTNza2xQNkMzQ1c2NjhTT2dvelpkbW1sd19rOS04UktSTlYxWkVoYkhGQUs0SkhMdG9YRV9hd0M3NU4?oc=5",
+      "source": "Reuters",
+      "pub_jst": "12/31 07:59 JST",
+      "pub_epoch": 1798671540,
+      "severity": "INFO",
+      "severity_label": "速報",
       "tags": [
         {
-          "id": "USD",
-          "label": "米ドル・金利"
+          "id": "BOJ",
+          "label": "日銀"
         }
       ],
       "tag_ids": [
-        "USD"
+        "BOJ"
       ]
     }
   ],
@@ -12948,6 +12948,21 @@
     }
   },
   "recent_history": [
+    {
+      "assessed_at_jst": "2027-01-01T17:38:50+09:00",
+      "trade_date": "2027-01-01",
+      "run_kind": "MONITOR",
+      "decision": "CLOSED",
+      "stop_flag": 1,
+      "total_score": 0,
+      "calendar_score": 0,
+      "vix_value": 17.69,
+      "vix_score": 0,
+      "atr_ratio": 0.94,
+      "atr_score": 0,
+      "news_score": 0,
+      "outcome_max_adverse_pips": null
+    },
     {
       "assessed_at_jst": "2027-01-01T16:20:03+09:00",
       "trade_date": "2027-01-01",

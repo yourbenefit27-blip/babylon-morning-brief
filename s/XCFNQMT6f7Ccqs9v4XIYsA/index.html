@@ -608,6 +608,21 @@
       gap: 3px;
       width: 100%;
     }
+    .cal-live-dot {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #0F172A;
+      color: #FDE047;
+      letter-spacing: 0.3px;
+      margin-bottom: 1px;
+    }
+    .cal-cell.critical .cal-live-dot {
+      background: #FEF08A;
+      color: #7F1D1D;
+    }
     .cal-day-num { font-size: 15px; font-weight: 900; line-height: 1.1; color: var(--navy); }
     .cal-cell.critical .cal-day-num { color: #FFFFFF; }
     .cal-cell.closed .cal-day-num { color: #475569; }
@@ -917,7 +932,7 @@
 
     <footer class="footer">
       <p style="margin:0 0 4px;">※本サイトの判定・カレンダーは資金を守るための事前判断材料であり、将来の相場動向やロスカット回避を100%保証するものではありません。最終判断は各自の責任で行ってください。</p>
-      <p style="margin:0;">対象：GOLD (XAUUSD) ｜ 毎時自動更新（朝6:30 / 7:00 / 7:30 JST重点更新） ｜ 検索エンジン非公開</p>
+      <p style="margin:0;">対象：GOLD (XAUUSD) ｜ 深夜〜朝10時は15分おき・平日日中は30分おき自動更新 ｜ 検索エンジン非公開</p>
     </footer>
   </main>
 
@@ -1017,7 +1032,7 @@
                   ・<strong style="color:#A16207;">黄色（軽警戒 / +10〜24点・祝日）</strong>：薄商いやイベント前日。当朝のニュース次第<br>
                   ・<strong style="color:#059669;">白（通常稼働見込み）</strong>：事前イベントなし<br>
                   ・<strong style="color:#475569;">グレー（市場休場）</strong>：元日・クリスマス・聖金曜日などGOLD休場</p>
-               <div class="modal-tip">💡 各日付をタップすると下に詳しいイベント名が表示されます。</div>`
+               <div class="modal-tip">💡 当日に突発ニュース・VIX急騰・GOLD急変を検知すると、今日のセルが <strong>LIVE</strong> バッジ付きで自動的に赤／オレンジへ切り替わります（深夜〜朝10時は15分おき、平日日中は30分おき更新）。</div>`
       }
     };
 
@@ -1212,9 +1227,56 @@
       }).join("");
     }
 
+    function getEffectiveCalendarDay(d) {
+      const live = portalData && portalData.latest_status;
+      if (!live || live.trade_date !== d.date || d.tier === "CLOSED") {
+        return { ...d, is_live_override: false, live_reasons: [] };
+      }
+      const liveScore = Number(live.total_score || 0);
+      const liveDec = (live.decision || "GO").toUpperCase();
+      let effTier = d.tier;
+      let effLabel = d.tier_label;
+      let isOverride = false;
+
+      if (liveDec === "STOP" && d.tier !== "CRITICAL") {
+        effTier = "CRITICAL";
+        effLabel = "突発危険(LIVE)";
+        isOverride = true;
+      } else if ((liveDec === "WATCH" || liveDec === "CAUTION") && (d.tier === "GO" || d.tier === "MILD")) {
+        effTier = "WATCH";
+        effLabel = "突発要注意(LIVE)";
+        isOverride = true;
+      } else if (liveScore > d.score) {
+        isOverride = true;
+      }
+
+      const liveItems = [
+        ...(live.news_official_remarks || []),
+        ...(live.news_breaking_topics || []),
+      ];
+      if (live.vix_is_shock && live.vix_reason) {
+        liveItems.unshift("⚡ " + live.vix_reason);
+      }
+      const pulse = portalData.gold_pulse;
+      if (pulse && (pulse.alert_level === "SURGE" || pulse.alert_level === "WATCH")) {
+        liveItems.unshift("🥇 " + pulse.headline);
+      }
+
+      return {
+        ...d,
+        score: Math.max(d.score, liveScore),
+        tier: effTier,
+        tier_label: effLabel,
+        is_live_override: isOverride,
+        is_today: true,
+        live_reasons: liveItems,
+      };
+    }
+
     function showDayDetail(cal, dayNum) {
-      const info = cal.days.find(x => x.day === dayNum);
-      if (!info) return;
+      const rawInfo = cal.days.find(x => x.day === dayNum);
+      if (!rawInfo) return;
+      const info = getEffectiveCalendarDay(rawInfo);
       document.querySelectorAll(".cal-cell.selected").forEach(el => el.classList.remove("selected"));
       const targetCell = document.querySelector(`.cal-cell[data-day="${dayNum}"]`);
       if (targetCell) targetCell.classList.add("selected");
@@ -1222,10 +1284,17 @@
       const evList = (info.events || []).length
         ? info.events.map(e => `<li>${esc(e)}</li>`).join("")
         : "<li>特段の確定イベントなし（当朝のVIX・GOLD ATR・深夜ニュース監視で判断）</li>";
-      const ptsInfo = info.tier === "CLOSED" ? "市場休場" : `事前基礎点 +${info.score}点`;
+      const liveBlock = (info.live_reasons && info.live_reasons.length)
+        ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #CBD5E1;">
+             <strong style="color:#B91C1C;">⚡ 本日の突発検知（ライブ反映）</strong>
+             <ul style="margin:4px 0 0 18px;padding:0;">${info.live_reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+           </div>`
+        : "";
+      const ptsInfo = info.tier === "CLOSED" ? "市場休場" : (info.is_live_override ? `ライブ総合点 ${info.score}点` : `事前基礎点 +${info.score}点`);
       document.getElementById("calDayDetail").innerHTML = `
         <strong>${viewYear}年${viewMonth}月${info.day}日 (${info.weekday_ja}) — ${esc(info.tier_label)}（${ptsInfo}）</strong>
         <ul style="margin:6px 0 0 18px;padding:0;">${evList}</ul>
+        ${liveBlock}
       `;
     }
 
@@ -1272,13 +1341,20 @@
         }
       }
 
-      for (const d of weekdays) {
+      for (const rawD of weekdays) {
+        const d = getEffectiveCalendarDay(rawD);
         const tier = (d.tier || "GO").toLowerCase();
         const ptsText = d.tier === "CLOSED" ? "休場" : (d.score > 0 ? `+${d.score}` : "0");
-        const mobileTag = d.tier === "CLOSED" ? (d.day === 1 && viewMonth === 1 ? "元日" : (d.day === 25 && viewMonth === 12 ? "Xmas" : "休場")) : shortTagForMobile(d.events, d.tier);
-        const desktopEv = (d.events || []).join(" / ") || (d.tier === "CLOSED" ? "GOLD市場休場" : "通常稼働見込み");
+        const liveBadge = d.is_live_override ? '<span class="cal-live-dot">LIVE</span>' : "";
+        const mobileTag = d.is_live_override
+          ? (d.tier === "CRITICAL" ? "突発危険" : "突発警戒")
+          : (d.tier === "CLOSED" ? (d.day === 1 && viewMonth === 1 ? "元日" : (d.day === 25 && viewMonth === 12 ? "Xmas" : "休場")) : shortTagForMobile(d.events, d.tier));
+        const desktopEv = d.is_live_override && d.live_reasons && d.live_reasons.length
+          ? "⚡ " + d.live_reasons[0]
+          : ((d.events || []).join(" / ") || (d.tier === "CLOSED" ? "GOLD市場休場" : "通常稼働見込み"));
         cells.push(`
           <div class="cal-cell ${tier}" data-day="${d.day}">
+            ${liveBadge}
             <div class="cal-cell-top-desktop">
               <span class="cal-day-num">${d.day}</span>
               <span class="cal-pts">${ptsText}</span>
