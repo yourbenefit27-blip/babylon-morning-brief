@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Babylonオート 毎朝リスクレポート＆危険予測カレンダー</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --navy: #0F172A;
+      --navy-2: #1E3A5F;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --go: #059669;
+      --go-bg: #ECFDF5;
+      --watch: #D97706;
+      --watch-bg: #FFFBEB;
+      --stop: #DC2626;
+      --stop-bg: #FEF2F2;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #FFF;
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: #CBD5E1; }
+    .updated-pill {
+      font-size: 12px;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #E2E8F0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .hero {
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .hero.go { border-color: #6EE7B7; background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 55%); }
+    .hero.watch { border-color: #FCD34D; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 55%); }
+    .hero.stop { border-color: #FCA5A5; background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 55%); }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .decision-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .hero.go .decision-badge { color: var(--go); }
+    .hero.watch .decision-badge { color: #B45309; }
+    .hero.stop .decision-badge { color: var(--stop); }
+
+    .score-box {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-num { font-size: 32px; font-weight: 900; line-height: 1; }
+    .score-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .meter-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .hero.go .meter-fill { background: var(--go); }
+    .hero.watch .meter-fill { background: var(--watch); }
+    .hero.stop .meter-fill { background: var(--stop); }
+
+    .summary-text { font-size: 14px; color: #1E293B; margin: 8px 0 0; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .metric-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .metric-val { font-size: 22px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .metric-sub { font-size: 12px; color: #475569; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+    }
+    .pulse-banner.surge { background: var(--stop-bg); border-color: #FCA5A5; }
+    .pulse-banner.watch { background: var(--watch-bg); border-color: #FCD34D; }
+    .pulse-price { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+
+    .alert-list { display: flex; flex-direction: column; gap: 10px; }
+    .alert-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid #94A3B8;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #FFFFFF;
+    }
+    .alert-item.HIGH { border-left-color: var(--stop); background: #FFFBFB; }
+    .alert-item.WATCH { border-left-color: var(--watch); background: #FFFEFA; }
+    .alert-item.INFO { border-left-color: var(--blue); }
+
+    .alert-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      font-size: 11px;
+    }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .badge.HIGH { background: #FEE2E2; color: #991B1B; }
+    .badge.WATCH { background: #FEF3C7; color: #92400E; }
+    .badge.INFO { background: #DBEAFE; color: #1E40AF; }
+    .tag-pill {
+      background: #F1F5F9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .alert-title { font-size: 14px; font-weight: 700; color: #0F172A; text-decoration: none; }
+    .alert-title:hover { text-decoration: underline; color: var(--blue); }
+    .alert-source { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Calendar UI */
+    .cal-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .month-label { font-size: 18px; font-weight: 900; min-width: 190px; text-align: center; }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #FFF;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cal-dow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .cal-dow div { background: #E2E8F0; padding: 5px 0; border-radius: 6px; }
+    .cal-dow .sat { background: #DBEAFE; color: #1D4ED8; }
+    .cal-dow .sun { background: #FEE2E2; color: #B91C1C; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-cell {
+      min-height: 88px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #FFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.1s;
+    }
+    .cal-cell:hover { transform: translateY(-1px); }
+    .cal-cell.empty { background: transparent; border: none; cursor: default; }
+    .cal-cell.closed { background: #F1F5F9; color: #64748B; }
+    .cal-cell.go { border-top: 3px solid #10B981; }
+    .cal-cell.mild { background: #FEFCE8; border-color: #FDE68A; border-top: 3px solid #EAB308; }
+    .cal-cell.watch { background: #FFF7ED; border-color: #FDBA74; border-top: 3px solid #F97316; }
+    .cal-cell.critical { background: #FEF2F2; border-color: #FCA5A5; border-top: 3px solid #DC2626; }
+    .cal-cell-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .cal-pts { font-size: 10px; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+    .cal-cell.critical .cal-pts { background: #DC2626; color: #FFF; }
+    .cal-cell.watch .cal-pts { background: #EA580C; color: #FFF; }
+    .cal-cell.mild .cal-pts { background: #FEF08A; color: #854D0E; }
+    .cal-cell.go .cal-pts { background: #ECFDF5; color: #059669; }
+    .cal-ev {
+      font-size: 10px;
+      line-height: 1.25;
+      color: #334155;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .day-detail {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .hist-table th, .hist-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    .hist-table th { color: var(--muted); font-weight: 700; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .cal-cell { min-height: 66px; padding: 4px; }
+      .cal-ev { font-size: 9px; -webkit-line-clamp: 2; }
+      .decision-badge { font-size: 18px; }
+      .score-num { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <div class="brand-title">Babylonオート 朝8時リスク監視ポータル</div>
+          <div class="brand-sub">関係者限定 ｜ 毎朝レポート・日銀/ドル円突発アラート・危険予測カレンダー</div>
+        </div>
+        <div class="updated-pill" id="updatedAt">読込中...</div>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="report">📊 毎朝レポート</button>
+        <button class="tab-btn" data-tab="alerts">⚡ 突発アラート速報 <span id="alertCountBadge"></span></button>
+        <button class="tab-btn" data-tab="calendar">📅 危険予測カレンダー</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: Daily Morning Report -->
+    <section id="tab-report" class="section active">
+      <div id="heroCard" class="hero">
+        <div class="hero-top">
+          <div>
+            <div id="decisionBadge" class="decision-badge">判定データ読込中...</div>
+            <div id="tradeDateInfo" class="metric-sub" style="margin-top:4px;"></div>
+          </div>
+          <div class="score-box">
+            <div class="score-num"><span id="totalScore">-</span><span style="font-size:15px;font-weight:700;">点</span></div>
+            <div id="thresholdInfo" class="score-meta">要注意 35点〜 / 停止推奨 75点〜</div>
+          </div>
+        </div>
+        <div class="meter-track"><div id="scoreMeter" class="meter-fill" style="width:0%"></div></div>
+        <p id="summaryText" class="summary-text"></p>
+      </div>
+
+      <div class="grid-4">
+        <div class="metric-card">
+          <div class="metric-label">① カレンダー要因</div>
+          <div id="mCalScore" class="metric-val">-</div>
+          <div id="mCalDetail" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">② VIX指数（前日比）</div>
+          <div id="mVixVal" class="metric-val">-</div>
+          <div id="mVixDetail" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">③ ドル円現在値 / ATR比率</div>
+          <div id="mAtrVal" class="metric-val">-</div>
+          <div id="mAtrDetail" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">④ 深夜要人発言・突発報道</div>
+          <div id="mNewsVal" class="metric-val">-</div>
+          <div id="mNewsDetail" class="metric-sub">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚨 検知した深夜要人発言・突発トピックス</div>
+        <div id="morningCatalysts" class="alert-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🕒 直近の監視履歴</div>
+        <div style="overflow-x:auto;">
+          <table class="hist-table">
+            <thead>
+              <tr><th>判定時刻 (JST)</th><th>判定</th><th>スコア</th><th>VIX</th><th>ATR</th><th>ニュース</th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Daily Breaking Alert Feed -->
+    <section id="tab-alerts" class="section">
+      <div id="usdjpyPulseBox" class="pulse-banner" style="display:none;">
+        <div>
+          <div class="metric-label">USDJPY リアルタイム急変モニター（15分足）</div>
+          <div id="pulseHeadline" style="font-size:15px;font-weight:800;margin-top:3px;"></div>
+          <div id="pulseRange" class="metric-sub"></div>
+        </div>
+        <div id="pulsePrice" class="pulse-price"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ デイリー突発アラート速報（直近48時間）</span>
+          <span class="metric-sub">日銀・米ドル急落/急騰・為替介入・FRB・突発ショック</span>
+        </div>
+        <div class="filter-row" id="alertFilters">
+          <button class="filter-chip active" data-filter="ALL">すべて</button>
+          <button class="filter-chip" data-filter="BOJ">🏦 日銀</button>
+          <button class="filter-chip" data-filter="USDJPY">💱 米ドル・為替急変</button>
+          <button class="filter-chip" data-filter="FED">🏛️ FRB・要人</button>
+          <button class="filter-chip" data-filter="SHOCK">⚡ 突発ショック</button>
+        </div>
+        <div id="breakingList" class="alert-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Monthly Babylon Auto Forecast Calendar -->
+    <section id="tab-calendar" class="section">
+      <div class="card">
+        <div class="cal-controls">
+          <div class="month-nav">
+            <button id="prevMonthBtn" class="nav-btn">◀ 前月</button>
+            <div id="calMonthTitle" class="month-label">2027年1月Babylonオート危険予測カレンダー</div>
+            <button id="nextMonthBtn" class="nav-btn">次月 ▶</button>
+          </div>
+          <a id="jpgDownloadBtn" class="dl-btn" href="./data/2027年1月Babylonオート危険予測カレンダー.jpg" download style="display:inline-flex;">📥 今月のカレンダー画像(JPG)を保存</a>
+        </div>
+
+        <div id="calMonthStats" class="filter-row"></div>
+
+        <div class="cal-dow">
+          <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="sat">土</div><div class="sun">日</div>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+
+        <div id="calDayDetail" class="day-detail">
+          日付をタップすると、その日の予定イベント詳細と事前リスクスコアが表示されます。
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>※本サイトの判定・カレンダーは資金を守るための事前判断材料であり、将来の相場動向やロスカット回避を100%保証するものではありません。最終的な稼働・停止判断は各自の責任で行ってください。</p>
+      <p>毎時自動更新（朝6:30 / 7:00 / 7:30 JST重点更新） ｜ 検索エンジン非公開設定</p>
+    </footer>
+  </main>
+
+  <script>
+    const CURRENT_JPG_FILENAME = "2027年1月Babylonオート危険予測カレンダー.jpg";
+    let portalData = null;
+    let currentFilter = "ALL";
+    let viewYear = 2027;
+    let viewMonth = 1;
+
+    const BADGE_LABEL = {
+      GO: "✅ 通常稼働OK（静穏相場）",
+      WATCH: "⚠️ 要注意（朝8〜9時 ボラ拡大警戒）",
+      CAUTION: "⚠️ 要注意（朝8〜9時 ボラ拡大警戒）",
+      STOP: "🛑 停止推奨（高危険・手動オフ推奨）"
+    };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Alert category filter
+    document.querySelectorAll(".filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderBreakingAlerts();
+      });
+    });
+
+    function renderMorningReport() {
+      const s = portalData.latest_status || {};
+      const dec = (s.decision || "GO").toUpperCase();
+      const cls = dec === "STOP" ? "stop" : (dec === "WATCH" || dec === "CAUTION" ? "watch" : "go");
+
+      const hero = document.getElementById("heroCard");
+      hero.className = "hero " + cls;
+      document.getElementById("decisionBadge").textContent = BADGE_LABEL[dec] || dec;
+      document.getElementById("tradeDateInfo").textContent = `対象日: ${s.trade_date || "-"} / 判定時刻: ${s.assessed_at_jst || "-"}`;
+      document.getElementById("totalScore").textContent = s.total_score ?? 0;
+      const wThr = s.watch_threshold ?? 35;
+      const sThr = s.stop_threshold ?? 75;
+      document.getElementById("thresholdInfo").textContent = `要注意 ${wThr}点〜 / 停止推奨 ${sThr}点〜`;
+      document.getElementById("scoreMeter").style.width = Math.min(100, Math.round(((s.total_score || 0) / Math.max(sThr, 100)) * 100)) + "%";
+      document.getElementById("summaryText").textContent = s.news_summary || "";
+
+      // Metrics
+      document.getElementById("mCalScore").textContent = `+${s.calendar_score ?? 0}点`;
+      document.getElementById("mCalDetail").textContent = (s.calendar_events && s.calendar_events.length) ? s.calendar_events.join(" / ") : "特段のイベントなし";
+
+      const vixVal = s.vix_value != null ? s.vix_value.toFixed(2) : "N/A";
+      const vixDelta = (s.vix_change_pts != null && s.vix_change_pct != null)
+        ? `前日比 ${s.vix_change_pts >= 0 ? "+" : ""}${s.vix_change_pts.toFixed(2)} (${s.vix_change_pct >= 0 ? "+" : ""}${s.vix_change_pct.toFixed(1)}%)`
+        : "前日比 N/A";
+      document.getElementById("mVixVal").textContent = `${vixVal} (+${s.vix_score ?? 0}点)`;
+      document.getElementById("mVixDetail").textContent = vixDelta + (s.vix_is_shock ? " ⚡急騰ショック" : "");
+
+      const pulse = portalData.usdjpy_pulse;
+      const priceText = pulse ? `${pulse.current_price.toFixed(2)}円` : "取得中";
+      const atrText = s.atr_ratio != null ? `ATR ${s.atr_ratio.toFixed(2)}倍 (+${s.atr_score ?? 0}点)` : "ATR N/A";
+      document.getElementById("mAtrVal").textContent = priceText;
+      document.getElementById("mAtrDetail").textContent = atrText + (pulse ? ` / 1h ${pulse.change_1h_pips >= 0 ? "+" : ""}${pulse.change_1h_pips}pips` : "");
+
+      const offN = (s.news_official_remarks || []).length;
+      const brkN = (s.news_breaking_topics || []).length;
+      document.getElementById("mNewsVal").textContent = `+${s.news_score ?? 0}点`;
+      document.getElementById("mNewsDetail").textContent = `要人発言 ${offN}件 / 突発報道 ${brkN}件`;
+
+      // Morning catalysts list
+      const catEl = document.getElementById("morningCatalysts");
+      const items = [
+        ...(s.news_official_remarks || []).map(t => ({ sev: "WATCH", label: "深夜要人発言", text: t })),
+        ...(s.news_breaking_topics || []).map(t => ({ sev: "HIGH", label: "突発トピック", text: t })),
+        ...(s.errors || []).map(t => ({ sev: "HIGH", label: "フェイルセーフ", text: t }))
+      ];
+      if (!items.length) {
+        catEl.innerHTML = '<div class="metric-sub">現時点で朝8〜9時の異常ボラを引き起こす深夜要人発言・突発トピックスは検知されていません。</div>';
+      } else {
+        catEl.innerHTML = items.map(it => `
+          <div class="alert-item ${it.sev}">
+            <div class="alert-meta"><span class="badge ${it.sev}">${esc(it.label)}</span></div>
+            <div class="alert-title">${esc(it.text)}</div>
+          </div>
+        `).join("");
+      }
+
+      // History table
+      const hBody = document.getElementById("historyBody");
+      const hist = portalData.recent_history || [];
+      if (!hist.length) {
+        hBody.innerHTML = '<tr><td colspan="6" style="color:#64748B;">履歴データ蓄積中...</td></tr>';
+      } else {
+        hBody.innerHTML = hist.map(r => `
+          <tr>
+            <td>${esc((r.assessed_at_jst || "").replace("T", " ").slice(0, 16))}</td>
+            <td><strong>${esc(r.decision)}</strong></td>
+            <td>${r.total_score}点</td>
+            <td>${r.vix_value != null ? Number(r.vix_value).toFixed(2) : "-"}</td>
+            <td>${r.atr_ratio != null ? Number(r.atr_ratio).toFixed(2) + "倍" : "-"}</td>
+            <td>+${r.news_score ?? 0}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderBreakingAlerts() {
+      const pulse = portalData.usdjpy_pulse;
+      const pulseBox = document.getElementById("usdjpyPulseBox");
+      if (pulse) {
+        pulseBox.style.display = "flex";
+        pulseBox.className = "pulse-banner " + (pulse.alert_level === "SURGE" ? "surge" : (pulse.alert_level === "WATCH" ? "watch" : ""));
+        document.getElementById("pulseHeadline").textContent = pulse.headline;
+        document.getElementById("pulseRange").textContent = `24h 高値 ${pulse.day_high.toFixed(2)} / 安値 ${pulse.day_low.toFixed(2)} （レンジ ${pulse.day_range_pips}pips）`;
+        document.getElementById("pulsePrice").textContent = `${pulse.current_price.toFixed(2)}円`;
+      }
+
+      const all = portalData.breaking_alerts || [];
+      const highCount = all.filter(a => a.severity === "HIGH" || a.severity === "WATCH").length;
+      document.getElementById("alertCountBadge").textContent = highCount > 0 ? `(${highCount})` : "";
+
+      const filtered = currentFilter === "ALL"
+        ? all
+        : all.filter(a => (a.tag_ids || []).includes(currentFilter));
+
+      const listEl = document.getElementById("breakingList");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="metric-sub">該当する直近48時間以内の突発アラートはありません。</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const tagsHtml = (a.tags || []).map(t => `<span class="tag-pill">${esc(t.label)}</span>`).join("");
+        const titleHtml = a.link
+          ? `<a class="alert-title" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>`
+          : `<div class="alert-title">${esc(a.title)}</div>`;
+        return `
+          <div class="alert-item ${a.severity}">
+            <div class="alert-meta">
+              <span class="badge ${a.severity}">${esc(a.severity_label)}</span>
+              ${tagsHtml}
+              <span style="color:#64748B;margin-left:auto;">${esc(a.pub_jst)}</span>
+            </div>
+            ${titleHtml}
+            <div class="alert-source">${esc(a.source)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar() {
+      const key = `${viewYear}-${String(viewMonth).padStart(2, "0")}`;
+      const cal = (portalData.calendars || {})[key];
+      document.getElementById("calMonthTitle").textContent = `${viewYear}年${viewMonth}月Babylonオート危険予測カレンダー`;
+
+      const dlBtn = document.getElementById("jpgDownloadBtn");
+      if (CURRENT_JPG_FILENAME && viewYear === portalData.current_year && viewMonth === portalData.current_month) {
+        dlBtn.style.display = "inline-flex";
+      } else {
+        dlBtn.style.display = "none";
+      }
+
+      if (!cal) {
+        document.getElementById("calGrid").innerHTML = '<div class="metric-sub">この月のカレンダーデータはありません。</div>';
+        return;
+      }
+
+      const c = cal.counts;
+      document.getElementById("calMonthStats").innerHTML = `
+        <span class="badge HIGH">🛑 最重要警戒: ${c.critical}日</span>
+        <span class="badge WATCH">⚠️ 要注意候補: ${c.watch}日</span>
+        <span class="tag-pill">🟡 軽警戒/祝日: ${c.mild}日</span>
+        <span class="tag-pill" style="background:#ECFDF5;color:#065F46;">✅ 通常稼働見込み: ${c.go}日</span>
+      `;
+
+      const firstDow = (new Date(viewYear, viewMonth - 1, 1).getDay() + 6) % 7; // Monday=0
+      const cells = [];
+      for (let i = 0; i < firstDow; i++) {
+        cells.push('<div class="cal-cell empty"></div>');
+      }
+      for (const d of cal.days) {
+        const tier = (d.tier || "GO").toLowerCase();
+        const ptsText = d.tier === "CLOSED" ? "休" : (d.score > 0 ? `+${d.score}` : "0");
+        const evText = (d.events || []).join(" / ") || (d.tier === "CLOSED" ? "休場" : "通常稼働見込み");
+        cells.push(`
+          <div class="cal-cell ${tier}" data-day="${d.day}">
+            <div class="cal-cell-head">
+              <span>${d.day}</span>
+              <span class="cal-pts">${ptsText}</span>
+            </div>
+            <div class="cal-ev">${esc(evText)}</div>
+          </div>
+        `);
+      }
+      const grid = document.getElementById("calGrid");
+      grid.innerHTML = cells.join("");
+
+      grid.querySelectorAll(".cal-cell[data-day]").forEach(cell => {
+        cell.addEventListener("click", () => {
+          const dayNum = Number(cell.dataset.day);
+          const info = cal.days.find(x => x.day === dayNum);
+          if (!info) return;
+          const evList = (info.events || []).length
+            ? info.events.map(e => `<li>${esc(e)}</li>`).join("")
+            : "<li>特段の確定イベントなし（当朝のVIX・深夜ニュース監視で判断）</li>";
+          document.getElementById("calDayDetail").innerHTML = `
+            <strong>${viewYear}年${viewMonth}月${info.day}日 (${info.weekday_ja}) — ${esc(info.tier_label)}（事前基礎点 +${info.score}点）</strong>
+            <ul style="margin:6px 0 0 18px;padding:0;">${evList}</ul>
+          `;
+        });
+      });
+    }
+
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      if (viewMonth > 1) { viewMonth--; renderCalendar(); }
+    });
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      if (viewMonth < 12) { viewMonth++; renderCalendar(); }
+    });
+
+    async function init() {
+      try {
+        const resp = await fetch("./data/portal_data.json?t=" + Date.now(), { cache: "no-store" });
+        portalData = await resp.json();
+        viewYear = portalData.current_year;
+        viewMonth = portalData.current_month;
+        document.getElementById("updatedAt").textContent = "最終更新: " + (portalData.generated_at_jst || "").replace("T", " ").slice(0, 16) + " JST";
+        renderMorningReport();
+        renderBreakingAlerts();
+        renderCalendar();
+      } catch (err) {
+        document.getElementById("decisionBadge").textContent = "データの読み込みに失敗しました";
+        document.getElementById("summaryText").textContent = String(err);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
