@@ -4,22 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Babylonオート 毎朝リスクレポート＆危険予測カレンダー</title>
+  <title>Babylonオート（GOLD）毎朝リスクレポート＆危険予測カレンダー</title>
   <style>
     :root {
       --bg: #F1F5F9;
       --card: #FFFFFF;
       --navy: #0F172A;
       --navy-2: #1E3A5F;
+      --gold: #B45309;
       --text: #0F172A;
       --muted: #64748B;
       --border: #E2E8F0;
       --go: #059669;
-      --go-bg: #ECFDF5;
-      --watch: #D97706;
-      --watch-bg: #FFFBEB;
+      --watch: #EA580C;
       --stop: #DC2626;
-      --stop-bg: #FEF2F2;
+      --closed: #475569;
       --blue: #2563EB;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -36,20 +35,17 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Header & Navigation */
+    /* Header */
     .topbar {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #3B2F1E 100%);
       color: #FFF;
-      padding: 14px 12px 12px;
+      padding: 13px 12px 11px;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.24);
     }
-    .topbar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .topbar-inner { max-width: 980px; margin: 0 auto; }
     .brand-row {
       display: flex;
       justify-content: space-between;
@@ -59,15 +55,23 @@
     }
     .brand-title {
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
+      font-weight: 900;
       line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .brand-sub {
-      font-size: 11px;
-      color: #CBD5E1;
-      margin-top: 2px;
+    .gold-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
     }
+    .brand-sub { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
     .updated-pill {
       font-size: 11px;
       background: rgba(255,255,255,0.14);
@@ -77,7 +81,7 @@
       white-space: nowrap;
     }
 
-    /* 3-column equal-width grid tabs -> NEVER overlap on any phone width */
+    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -104,7 +108,7 @@
       text-align: center;
       cursor: pointer;
     }
-    .tab-icon { font-size: 16px; line-height: 1; }
+    .tab-icon { font-size: 15px; line-height: 1; }
     .tab-label {
       display: block;
       width: 100%;
@@ -116,10 +120,112 @@
       background: #FFFFFF;
       color: var(--navy);
       border-color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
 
-    /* Main Container */
+    /* Beginner "?" Help Button */
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 999px;
+      border: 1.5px solid #94A3B8;
+      background: #F8FAFC;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      vertical-align: middle;
+    }
+    .help-btn:hover, .help-btn:active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .label-with-help {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      max-width: 100%;
+    }
+
+    /* Modal Popup for Beginner Explanations */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16px; font-weight: 900; color: var(--navy); }
+    .modal-close {
+      border: none;
+      background: #F1F5F9;
+      color: #334155;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body { font-size: 13.5px; line-height: 1.65; color: #1E293B; }
+    .modal-body p { margin: 0 0 10px; }
+    .modal-tip {
+      background: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #1E3A8A;
+      margin-top: 8px;
+    }
+    .modal-ok {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      background: var(--navy);
+      color: #FFF;
+      padding: 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Container */
     .container {
       max-width: 980px;
       margin: 14px auto 40px;
@@ -139,8 +245,9 @@
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
     }
     .hero.go { border-color: #6EE7B7; background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 55%); }
-    .hero.watch { border-color: #FCD34D; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 55%); }
-    .hero.stop { border-color: #FCA5A5; background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 55%); }
+    .hero.watch { border-color: #FDBA74; background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 55%); }
+    .hero.stop { border-color: #DC2626; background: linear-gradient(180deg, #FEE2E2 0%, #FFFFFF 60%); }
+    .hero.closed { border-color: #94A3B8; background: linear-gradient(180deg, #E2E8F0 0%, #F8FAFC 65%); }
 
     .hero-top {
       display: flex;
@@ -157,17 +264,18 @@
       word-break: keep-all;
     }
     .hero.go .decision-badge { color: var(--go); }
-    .hero.watch .decision-badge { color: #B45309; }
+    .hero.watch .decision-badge { color: #C2410C; }
     .hero.stop .decision-badge { color: var(--stop); }
+    .hero.closed .decision-badge { color: #334155; }
 
     .score-box {
       flex: 0 0 auto;
       text-align: right;
       font-variant-numeric: tabular-nums;
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       padding: 6px 10px;
       border-radius: 10px;
-      border: 1px solid rgba(15,23,42,0.08);
+      border: 1px solid rgba(15,23,42,0.1);
     }
     .score-num { font-size: 24px; font-weight: 900; line-height: 1; }
     .score-meta { font-size: 10px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
@@ -183,14 +291,35 @@
     .hero.go .meter-fill { background: var(--go); }
     .hero.watch .meter-fill { background: var(--watch); }
     .hero.stop .meter-fill { background: var(--stop); }
+    .hero.closed .meter-fill { background: #64748B; }
+
     .summary-text {
       font-size: 13.5px;
       color: #1E293B;
       margin: 8px 0 0;
       overflow-wrap: anywhere;
     }
+    .help-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .help-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 1.5px solid #64748B;
+      font-size: 10.5px;
+      font-weight: 900;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
 
-    /* 2x2 Grid on mobile, 4-column on desktop */
+    /* 2x2 Grid */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -201,18 +330,19 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       min-width: 0;
     }
-    .metric-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      line-height: 1.3;
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
     }
+    .metric-label { font-size: 11px; font-weight: 800; color: var(--muted); line-height: 1.25; }
     .metric-val {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 16.5px;
+      font-weight: 900;
       margin: 4px 0;
       line-height: 1.25;
       font-variant-numeric: tabular-nums;
@@ -221,7 +351,7 @@
     .metric-sub {
       font-size: 11.5px;
       color: #475569;
-      line-height: 1.4;
+      line-height: 1.38;
       overflow-wrap: anywhere;
     }
 
@@ -235,18 +365,18 @@
       width: 100%;
     }
     .card-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       margin: 0 0 10px;
       line-height: 1.35;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
-    /* USDJPY Pulse Banner */
+    /* GOLD Pulse Banner */
     .pulse-banner {
       display: flex;
       flex-direction: column;
@@ -254,24 +384,18 @@
       padding: 14px;
       border-radius: 14px;
       margin-bottom: 12px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
     }
-    .pulse-banner.surge { background: var(--stop-bg); border-color: #FCA5A5; }
-    .pulse-banner.watch { background: var(--watch-bg); border-color: #FCD34D; }
-    .pulse-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .pulse-banner.surge { background: #FEE2E2; border-color: #DC2626; }
+    .pulse-banner.watch { background: #FFEDD5; border-color: #EA580C; }
     .pulse-price {
       font-size: 24px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      color: var(--navy);
+      color: #92400E;
     }
+    .pulse-banner.surge .pulse-price { color: #B91C1C; }
 
     /* Filter Chips */
     .filter-row {
@@ -284,7 +408,7 @@
       border: 1px solid var(--border);
       background: #F8FAFC;
       color: #334155;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 12px;
@@ -297,7 +421,7 @@
       border-color: var(--navy);
     }
 
-    /* Alert List */
+    /* Alerts */
     .alert-list { display: flex; flex-direction: column; gap: 10px; }
     .alert-item {
       border: 1px solid var(--border);
@@ -319,11 +443,7 @@
       margin-bottom: 6px;
       font-size: 11px;
     }
-    .alert-time {
-      color: #64748B;
-      font-variant-numeric: tabular-nums;
-      font-size: 11px;
-    }
+    .alert-time { color: #64748B; font-variant-numeric: tabular-nums; font-size: 11px; }
     .badge {
       display: inline-block;
       padding: 2px 7px;
@@ -332,10 +452,11 @@
       font-size: 11px;
       line-height: 1.3;
     }
-    .badge.HIGH { background: #FEE2E2; color: #991B1B; }
-    .badge.WATCH { background: #FEF3C7; color: #92400E; }
+    .badge.HIGH { background: #DC2626; color: #FFFFFF; }
+    .badge.WATCH { background: #EA580C; color: #FFFFFF; }
     .badge.INFO { background: #DBEAFE; color: #1E40AF; }
     .badge.GO { background: #ECFDF5; color: #065F46; }
+    .badge.CLOSED { background: #64748B; color: #FFFFFF; }
     .tag-pill {
       display: inline-block;
       background: #F1F5F9;
@@ -358,12 +479,18 @@
     .alert-title:hover { text-decoration: underline; color: var(--blue); }
     .alert-source { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    /* Calendar Section - UNIFIED 7-COL GRID so headers & days NEVER misalign */
+    /* Calendar - 5-COLUMN MON-FRI ONLY + HIGH-CONTRAST DANGER COLORS */
     .cal-header-wrap {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
+    }
+    .cal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .cal-title-main {
       font-size: 14px;
@@ -380,11 +507,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .month-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .month-nav { display: flex; align-items: center; gap: 6px; }
     .nav-btn {
       border: 1px solid var(--border);
       background: #F8FAFC;
@@ -410,33 +533,31 @@
       font-weight: 700;
     }
 
-    /* Single unified 7-column grid containing BOTH Mon-Sun header cells AND day cells */
+    /* Unified 5-column weekday grid (Mon-Fri ONLY -> huge readable cells on mobile!) */
     .cal-unified-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
       width: 100%;
     }
     .cal-dow-cell {
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 6px 0;
-      border-radius: 6px;
-      background: #E2E8F0;
-      color: #1E293B;
+      padding: 7px 0;
+      border-radius: 7px;
+      background: #1E293B;
+      color: #FFFFFF;
       min-width: 0;
     }
-    .cal-dow-cell.sat { background: #DBEAFE; color: #1D4ED8; }
-    .cal-dow-cell.sun { background: #FEE2E2; color: #B91C1C; }
 
     .cal-cell {
       min-width: 0;
       width: 100%;
-      min-height: 62px;
+      min-height: 70px;
       border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 2px;
+      border-radius: 10px;
+      padding: 6px 4px;
       background: #FFF;
       cursor: pointer;
       display: flex;
@@ -448,61 +569,77 @@
       text-align: center;
     }
     .cal-cell.selected {
-      outline: 2.5px solid var(--navy);
+      outline: 3px solid #0F172A;
       outline-offset: -1px;
     }
-    .cal-cell.empty {
-      background: transparent;
-      border: none;
-      cursor: default;
+    .cal-cell.empty { background: transparent; border: none; cursor: default; }
+    .cal-cell.closed {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      color: #475569;
     }
-    .cal-cell.closed { background: #F1F5F9; border-color: #CBD5E1; color: #64748B; }
-    .cal-cell.go { background: #FFFFFF; border-color: #D1FAE5; border-top: 3px solid #10B981; }
-    .cal-cell.mild { background: #FEFCE8; border-color: #FDE68A; border-top: 3px solid #EAB308; }
-    .cal-cell.watch { background: #FFF7ED; border-color: #FDBA74; border-top: 3px solid #F97316; }
-    .cal-cell.critical { background: #FEF2F2; border-color: #FCA5A5; border-top: 3px solid #DC2626; }
+    .cal-cell.go {
+      background: #FFFFFF;
+      border-color: #D1FAE5;
+      border-top: 4px solid #10B981;
+    }
+    .cal-cell.mild {
+      background: #FEF9C3;
+      border-color: #EAB308;
+      border-top: 4px solid #CA8A04;
+    }
+    .cal-cell.watch {
+      background: #FFEDD5;
+      border: 2px solid #EA580C;
+      border-top: 5px solid #EA580C;
+    }
+    /* Bold unmistakable RED fill for CRITICAL danger days */
+    .cal-cell.critical {
+      background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+      border: 2px solid #7F1D1D;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.32);
+    }
 
     .cal-cell-top-desktop {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       width: 100%;
     }
-    .cal-day-num {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--navy);
-    }
-    .cal-cell.closed .cal-day-num { color: #64748B; }
+    .cal-day-num { font-size: 15px; font-weight: 900; line-height: 1.1; color: var(--navy); }
+    .cal-cell.critical .cal-day-num { color: #FFFFFF; }
+    .cal-cell.closed .cal-day-num { color: #475569; }
 
     .cal-pts {
-      font-size: 9.5px;
+      font-size: 10px;
       line-height: 1.2;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 900;
       white-space: nowrap;
       max-width: 100%;
     }
-    .cal-cell.critical .cal-pts { background: #DC2626; color: #FFF; }
-    .cal-cell.watch .cal-pts { background: #EA580C; color: #FFF; }
-    .cal-cell.mild .cal-pts { background: #FEF08A; color: #854D0E; }
+    .cal-cell.critical .cal-pts { background: #FFFFFF; color: #B91C1C; }
+    .cal-cell.watch .cal-pts { background: #EA580C; color: #FFFFFF; }
+    .cal-cell.mild .cal-pts { background: #FDE047; color: #713F12; }
     .cal-cell.go .cal-pts { background: #ECFDF5; color: #059669; }
-    .cal-cell.closed .cal-pts { background: #E2E8F0; color: #64748B; }
+    .cal-cell.closed .cal-pts { background: #64748B; color: #FFFFFF; }
 
     .cal-short-ev {
-      font-size: 8.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       line-height: 1.15;
-      color: #334155;
+      color: #1E293B;
       width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 0 1px;
+      padding: 0 2px;
     }
+    .cal-cell.critical .cal-short-ev { color: #FEF2F2; }
+    .cal-cell.closed .cal-short-ev { color: #475569; }
     .cal-desktop-ev { display: none; }
 
     .day-detail {
@@ -516,7 +653,7 @@
     }
 
     .month-picks {
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -527,24 +664,21 @@
       gap: 8px;
       padding: 9px 11px;
       border-radius: 10px;
-      border-left: 4px solid #CBD5E1;
+      border-left: 5px solid #CBD5E1;
       background: #F8FAFC;
       font-size: 12.5px;
     }
-    .pick-row.CRITICAL { background: #FEF2F2; border-left-color: #DC2626; }
-    .pick-row.WATCH { background: #FFF7ED; border-left-color: #EA580C; }
-    .pick-row.MILD { background: #FEFCE8; border-left-color: #CA8A04; }
+    .pick-row.CRITICAL { background: #FEE2E2; border-left-color: #DC2626; }
+    .pick-row.WATCH { background: #FFEDD5; border-left-color: #EA580C; }
+    .pick-row.MILD { background: #FEF9C3; border-left-color: #CA8A04; }
+    .pick-row.CLOSED { background: #E2E8F0; border-left-color: #64748B; }
     .pick-date { font-weight: 800; white-space: nowrap; min-width: 68px; }
 
-    /* History Table - responsive scroll without squished text */
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    /* History Table */
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .hist-table {
       width: 100%;
-      min-width: 480px;
+      min-width: 460px;
       border-collapse: collapse;
       font-size: 12px;
       font-variant-numeric: tabular-nums;
@@ -567,18 +701,19 @@
       line-height: 1.6;
     }
 
-    /* Desktop enhancements (>= 720px) */
+    /* Desktop (>= 720px) */
     @media (min-width: 720px) {
       .topbar { padding: 16px 20px 14px; }
       .brand-title { font-size: 20px; }
       .tab-btn { flex-direction: row; gap: 6px; padding: 10px 14px; font-size: 14px; }
       .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-      .metric-val { font-size: 20px; }
-      .cal-unified-grid { gap: 8px; }
-      .cal-dow-cell { font-size: 13px; padding: 7px 0; }
+      .metric-val { font-size: 19px; }
+      .cal-title-main { font-size: 19px; }
+      .cal-unified-grid { gap: 10px; }
+      .cal-dow-cell { font-size: 14px; padding: 8px 0; }
       .cal-cell {
-        min-height: 98px;
-        padding: 8px;
+        min-height: 104px;
+        padding: 10px;
         align-items: stretch;
         text-align: left;
       }
@@ -588,19 +723,21 @@
         align-items: center;
         width: 100%;
       }
-      .cal-day-num { font-size: 15px; }
-      .cal-pts { font-size: 11px; padding: 2px 6px; }
+      .cal-day-num { font-size: 17px; }
+      .cal-pts { font-size: 11.5px; padding: 2px 7px; }
       .cal-short-ev { display: none; }
       .cal-desktop-ev {
         display: -webkit-box;
-        font-size: 11px;
-        line-height: 1.3;
-        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #1E293B;
         overflow: hidden;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
-        margin-top: 2px;
+        margin-top: 4px;
       }
+      .cal-cell.critical .cal-desktop-ev { color: #FEF2F2; }
       .pulse-banner {
         flex-direction: row;
         justify-content: space-between;
@@ -614,8 +751,8 @@
     <div class="topbar-inner">
       <div class="brand-row">
         <div>
-          <div class="brand-title">Babylonオート 朝8時リスク監視</div>
-          <div class="brand-sub">関係者限定ポータル ｜ 毎朝レポート・突発速報・危険予測カレンダー</div>
+          <div class="brand-title">Babylonオート 朝8時リスク監視 <span class="gold-chip">GOLD / XAUUSD</span></div>
+          <div class="brand-sub">関係者限定 ｜ 毎朝レポート・突発速報・危険予測カレンダー</div>
         </div>
         <div class="updated-pill" id="updatedAt">読込中...</div>
       </div>
@@ -642,52 +779,74 @@
       <div id="heroCard" class="hero">
         <div class="hero-top">
           <div class="hero-left">
-            <div id="decisionBadge" class="decision-badge">判定データ読込中...</div>
+            <div class="label-with-help">
+              <div id="decisionBadge" class="decision-badge">判定データ読込中...</div>
+              <button class="help-btn" data-help="overall" aria-label="総合判定の解説">?</button>
+            </div>
             <div id="tradeDateInfo" class="metric-sub" style="margin-top:4px;"></div>
           </div>
-          <div class="score-box">
+          <div id="scoreBox" class="score-box">
             <div class="score-num"><span id="totalScore">-</span><span style="font-size:14px;font-weight:700;">点</span></div>
             <div id="thresholdInfo" class="score-meta">要注意35〜 / 停止75〜</div>
           </div>
         </div>
-        <div class="meter-track"><div id="scoreMeter" class="meter-fill" style="width:0%"></div></div>
+        <div id="meterWrap" class="meter-track"><div id="scoreMeter" class="meter-fill" style="width:0%"></div></div>
         <p id="summaryText" class="summary-text"></p>
+        <div class="help-hint">💡 初めての方は各項目の<span class="help-badge-inline">?</span>をタップすると詳しい解説が表示されます</div>
       </div>
 
       <div class="grid-4">
         <div class="metric-card">
-          <div class="metric-label">① カレンダー要因</div>
+          <div class="metric-head">
+            <div class="metric-label">① カレンダー要因</div>
+            <button class="help-btn" data-help="calendar" aria-label="カレンダー要因の解説">?</button>
+          </div>
           <div id="mCalScore" class="metric-val">-</div>
           <div id="mCalDetail" class="metric-sub">-</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">② VIX指数（前日比）</div>
+          <div class="metric-head">
+            <div class="metric-label">② VIX指数（前日比）</div>
+            <button class="help-btn" data-help="vix" aria-label="VIX指数の解説">?</button>
+          </div>
           <div id="mVixVal" class="metric-val">-</div>
           <div id="mVixDetail" class="metric-sub">-</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">③ ドル円 / ATR比率</div>
+          <div class="metric-head">
+            <div class="metric-label">③ GOLD / ATR比率</div>
+            <button class="help-btn" data-help="gold_atr" aria-label="GOLDとATR比率の解説">?</button>
+          </div>
           <div id="mAtrVal" class="metric-val">-</div>
           <div id="mAtrDetail" class="metric-sub">-</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">④ 深夜要人・突発報道</div>
+          <div class="metric-head">
+            <div class="metric-label">④ 深夜要人・突発</div>
+            <button class="help-btn" data-help="news" aria-label="深夜要人発言と突発報道の解説">?</button>
+          </div>
           <div id="mNewsVal" class="metric-val">-</div>
           <div id="mNewsDetail" class="metric-sub">-</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">🚨 検知した深夜要人発言・突発トピックス</div>
+        <div class="card-title">
+          <span>🚨 検知した深夜要人発言・突発トピックス</span>
+          <button class="help-btn" data-help="catalysts" aria-label="深夜トピックスの解説">?</button>
+        </div>
         <div id="morningCatalysts" class="alert-list"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">🕒 直近の監視履歴</div>
+        <div class="card-title">
+          <span>🕒 直近の監視履歴</span>
+          <button class="help-btn" data-help="history" aria-label="監視履歴の解説">?</button>
+        </div>
         <div class="table-scroll">
           <table class="hist-table">
             <thead>
-              <tr><th>判定時刻 (JST)</th><th>判定</th><th>スコア</th><th>VIX</th><th>ATR</th><th>ニュース</th></tr>
+              <tr><th>判定時刻 (JST)</th><th>判定</th><th>スコア</th><th>VIX</th><th>GOLD ATR</th><th>ニュース</th></tr>
             </thead>
             <tbody id="historyBody"></tbody>
           </table>
@@ -697,10 +856,13 @@
 
     <!-- TAB 2: Daily Breaking Alert Feed -->
     <section id="tab-alerts" class="section">
-      <div id="usdjpyPulseBox" class="pulse-banner" style="display:none;">
+      <div id="goldPulseBox" class="pulse-banner" style="display:none;">
         <div style="min-width:0;flex:1;">
-          <div class="metric-label">USDJPY リアルタイム急変モニター（15分足）</div>
-          <div id="pulseHeadline" style="font-size:14px;font-weight:800;margin-top:3px;overflow-wrap:anywhere;"></div>
+          <div class="label-with-help">
+            <div class="metric-label">🥇 GOLD 急変モニター（15分足）</div>
+            <button class="help-btn" data-help="gold_pulse" aria-label="GOLD急変モニターの解説">?</button>
+          </div>
+          <div id="pulseHeadline" style="font-size:14px;font-weight:800;margin-top:4px;overflow-wrap:anywhere;"></div>
           <div id="pulseRange" class="metric-sub" style="margin-top:2px;"></div>
         </div>
         <div id="pulsePrice" class="pulse-price"></div>
@@ -708,12 +870,14 @@
 
       <div class="card">
         <div class="card-title">
-          <span>⚡ デイリー突発アラート速報（直近48時間）</span>
+          <span>⚡ デイリー突発アラート速報</span>
+          <button class="help-btn" data-help="breaking_feed" aria-label="突発アラート速報の解説">?</button>
         </div>
         <div class="filter-row" id="alertFilters">
           <button class="filter-chip active" data-filter="ALL">すべて</button>
+          <button class="filter-chip" data-filter="GOLD">🥇 GOLD・金</button>
           <button class="filter-chip" data-filter="BOJ">🏦 日銀</button>
-          <button class="filter-chip" data-filter="USDJPY">💱 米ドル・為替</button>
+          <button class="filter-chip" data-filter="USD">💱 米ドル・金利</button>
           <button class="filter-chip" data-filter="FED">🏛️ FRB・要人</button>
           <button class="filter-chip" data-filter="SHOCK">⚡ 突発</button>
         </div>
@@ -721,11 +885,14 @@
       </div>
     </section>
 
-    <!-- TAB 3: Monthly Babylon Auto Forecast Calendar -->
+    <!-- TAB 3: Monthly Babylon Auto Forecast Calendar (Mon-Fri 5-col ONLY) -->
     <section id="tab-calendar" class="section">
       <div class="card">
         <div class="cal-header-wrap">
-          <div id="calMonthTitle" class="cal-title-main">2027年1月Babylonオート危険予測カレンダー</div>
+          <div class="cal-title-row">
+            <div id="calMonthTitle" class="cal-title-main">2027年1月Babylonオート危険予測カレンダー</div>
+            <button class="help-btn" data-help="calendar_colors" aria-label="カレンダー色の見方">?</button>
+          </div>
           <div class="cal-nav-row">
             <div class="month-nav">
               <button id="prevMonthBtn" class="nav-btn">◀ 前月</button>
@@ -736,23 +903,35 @@
           <div id="calMonthStats" class="filter-row" style="margin-bottom:0;"></div>
         </div>
 
-        <!-- Unified 7-col Grid: weekday headers + date cells inside the SAME grid -->
+        <!-- Unified 5-column Weekday Grid (Mon-Fri ONLY, no Sat/Sun!) -->
         <div id="calUnifiedGrid" class="cal-unified-grid"></div>
 
         <div id="calDayDetail" class="day-detail">
           日付をタップすると、その日の予定イベント詳細と事前リスクスコアが表示されます。
         </div>
 
-        <div class="card-title" style="margin-top:16px;margin-bottom:8px;">📌 今月の要注意・イベント予定リスト</div>
+        <div class="card-title" style="margin-top:16px;margin-bottom:8px;">📌 今月の危険日・要注意日リスト</div>
         <div id="calMonthPicks" class="month-picks"></div>
       </div>
     </section>
 
     <footer class="footer">
       <p style="margin:0 0 4px;">※本サイトの判定・カレンダーは資金を守るための事前判断材料であり、将来の相場動向やロスカット回避を100%保証するものではありません。最終判断は各自の責任で行ってください。</p>
-      <p style="margin:0;">毎時自動更新（朝6:30 / 7:00 / 7:30 JST重点更新） ｜ 検索エンジン非公開</p>
+      <p style="margin:0;">対象：GOLD (XAUUSD) ｜ 毎時自動更新（朝6:30 / 7:00 / 7:30 JST重点更新） ｜ 検索エンジン非公開</p>
     </footer>
   </main>
+
+  <!-- Beginner Explanation Modal -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="helpModalTitle" class="modal-title">解説</div>
+        <button id="helpModalClose" class="modal-close" aria-label="閉じる">×</button>
+      </div>
+      <div id="helpModalBody" class="modal-body"></div>
+      <button id="helpModalOk" class="modal-ok">わかりました</button>
+    </div>
+  </div>
 
   <script>
     const CURRENT_JPG_FILENAME = "2027年1月Babylonオート危険予測カレンダー.jpg";
@@ -765,31 +944,125 @@
       GO: "✅ 通常稼働OK",
       WATCH: "⚠️ 要注意（朝8〜9時警戒）",
       CAUTION: "⚠️ 要注意（朝8〜9時警戒）",
-      STOP: "🛑 停止推奨（高危険）"
+      STOP: "🛑 停止推奨（高危険）",
+      CLOSED: "🎌 休場（GOLD市場クローズ）"
+    };
+
+    const HELP_DOCS = {
+      overall: {
+        title: "📊 毎朝の総合リスク判定とは？",
+        body: `<p>朝8〜9時（冬時間）のGOLD（金）の値動きが、普段より異常に荒れやすいかどうかを<strong>0〜100点以上</strong>で自動採点した結果です。</p>
+               <p>・<strong>0〜34点（✅ 通常稼働OK）</strong>：普段通りの静穏な相場見込み<br>
+                  ・<strong>35〜74点（⚠️ 要注意）</strong>：値幅拡大に注意。保守的にいくなら手動オフを検討<br>
+                  ・<strong>75点〜（🛑 停止推奨）</strong>：複数リスクが重複。資金を守るため手動オフを強く推奨<br>
+                  ・<strong>🎌 休場</strong>：土日・元日・クリスマス・聖金曜日などGOLD市場自体がお休みの日</p>
+               <div class="modal-tip">💡 50%ロスカットは回復に+100%の利益が必要です。「勝つ日を増やす」より「危ない朝を休む」ための指標としてご活用ください。</div>`
+      },
+      calendar: {
+        title: "① カレンダー要因とは？",
+        body: `<p>FOMC（米国の金利発表）、日銀会合、米雇用統計、米CPI（物価指標）、メジャーSQ、月末など、<strong>あらかじめ日程が決まっている重要イベント</strong>による危険度です。</p>
+               <p>特に<strong>FOMC（日本時間の早朝3〜4時発表）の当日・翌朝</strong>や<strong>日銀会合当日</strong>は、朝8時台にGOLDが大きく振り回されやすいため高い点数がつきます。</p>
+               <div class="modal-tip">💡 予定が事前にわかっているので、「予測カレンダー」タブで月初に確認して手動オフの計画を立てられます。</div>`
+      },
+      vix: {
+        title: "② VIX指数（恐怖指数）とは？",
+        body: `<p>米国株式市場の「投資家の不安・パニック度合い」を数値化した指標です。普段は12〜18程度ですが、相場が荒れると20、25、30と急上昇します。</p>
+               <p>このシステムでは<strong>「水準」だけでなく「前日比での急騰（+15%以上など）」</strong>を重視しています。深夜にVIXが急騰すると、安全資産であるGOLDも朝8時台に乱高下しやすくなります。</p>
+               <div class="modal-tip">💡 「⚡急騰」マークがついている朝は、市場全体がパニック気味のため特に注意が必要です。</div>`
+      },
+      gold_atr: {
+        title: "③ GOLD現在値 / ATR比率とは？",
+        body: `<p><strong>ATR（エーティーアール）</strong>は「1日にどれくらい価格が動いたか（高値〜安値の値幅）」の平均です。</p>
+               <p><strong>ATR比率</strong>は「直近の値幅 ÷ 過去14日間の平均値幅」を表します。<br>
+                  ・<strong>1.0倍前後</strong>：普段通りの落ち着いた値動き<br>
+                  ・<strong>1.3倍以上</strong>：普段より値動きが拡大中（要注意）<br>
+                  ・<strong>1.5倍以上</strong>：普段の1.5倍以上の激しい乱高下（危険）</p>
+               <div class="modal-tip">💡 ナンピン前提のロジックにとって、普段の1.5倍を超える値幅拡大はロスカット最大の敵となります。</div>`
+      },
+      news: {
+        title: "④ 深夜の要人発言・突発報道とは？",
+        body: `<p>カレンダーには載らない<strong>「日本時間の深夜〜早朝に出た突発ニュース」</strong>を自動チェックして点数化しています。</p>
+               <p>例：FRB議長・連銀総裁の利上げ発言、日銀総裁の発言、財務官の為替介入けん制、NY株の大幅急落、通信・取引障害、地政学ショックなど。</p>
+               <div class="modal-tip">💡 解説コラムや仮想通貨など関係ないニュースは自動除外し、GOLDの朝8時相場に直撃しやすい速報だけを厳選しています。</div>`
+      },
+      catalysts: {
+        title: "🚨 深夜要人発言・突発トピックス欄の見方",
+        body: `<p>今朝の判定で実際にスコア加算の原因となった「深夜の要人発言」と「突発トピックス」の見出し一覧です。</p>
+               <p>ここに複数のニュースが並んでいる朝は、複数の悪材料が連鎖してボラティリティが跳ね上がりやすい状態です。</p>`
+      },
+      history: {
+        title: "🕒 直近の監視履歴とは？",
+        body: `<p>過去数時間〜数日間の自動監視ログです。スコアが急に上がってきた流れ（例：前夜20点 → 早朝55点 → 7時80点）を時系列で確認できます。</p>`
+      },
+      gold_pulse: {
+        title: "🥇 GOLD リアルタイム急変モニターとは？",
+        body: `<p>GOLD（金先物/XAUUSD）の15分足データから、<strong>「直近1時間で何ドル動いたか」「過去24時間の高値〜安値レンジ」</strong>を監視しています。</p>
+               <p>・直近1時間で <strong>±10ドル以上</strong> または24hレンジ <strong>$45以上</strong> → ボラ拡大（オレンジ）<br>
+                  ・直近1時間で <strong>±20ドル以上</strong> または24hレンジ <strong>$70以上</strong> → 急変アラート（赤）</p>
+               <div class="modal-tip">💡 朝8時直前にすでに大きく動いているときは、エントリーを見送る判断材料になります。</div>`
+      },
+      breaking_feed: {
+        title: "⚡ デイリー突発アラート速報の見方",
+        body: `<p>直近48時間以内の重要ニュースを自動収集し、GOLD相場への影響度で色分け表示しています。</p>
+               <p>・<strong>赤（緊急警戒）</strong>：GOLD急騰/急落、為替介入、NY株暴落などの強いショック<br>
+                  ・<strong>橙（要注意）</strong>：FRB/日銀タカ派発言、関税警戒、VIX上昇など<br>
+                  ・<strong>青（速報）</strong>：関連する最新動向</p>
+               <div class="modal-tip">💡 上のボタンで「🥇 GOLD・金」「🏦 日銀」「💱 米ドル・金利」などに絞り込んでチェックできます。</div>`
+      },
+      calendar_colors: {
+        title: "📅 危険予測カレンダーの色と点数の見方",
+        body: `<p>GOLD市場が動かない土日を省き、<strong>平日（月〜金）の5列</strong>だけで見やすく表示しています。</p>
+               <p>・<strong style="color:#DC2626;">真っ赤（危険・停止検討 / +45点〜）</strong>：FOMC・日銀会合・メジャーSQなど最警戒日。手動オフを強く検討<br>
+                  ・<strong style="color:#EA580C;">濃いオレンジ（要注意 / +25〜44点）</strong>：米雇用統計・米CPI翌朝など。警戒して運用<br>
+                  ・<strong style="color:#A16207;">黄色（軽警戒 / +10〜24点・祝日）</strong>：薄商いやイベント前日。当朝のニュース次第<br>
+                  ・<strong style="color:#059669;">白（通常稼働見込み）</strong>：事前イベントなし<br>
+                  ・<strong style="color:#475569;">グレー（市場休場）</strong>：元日・クリスマス・聖金曜日などGOLD休場</p>
+               <div class="modal-tip">💡 各日付をタップすると下に詳しいイベント名が表示されます。</div>`
+      }
     };
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
     }
 
+    // Modal handlers
+    const helpModal = document.getElementById("helpModal");
+    function openHelp(key) {
+      const doc = HELP_DOCS[key];
+      if (!doc) return;
+      document.getElementById("helpModalTitle").textContent = doc.title;
+      document.getElementById("helpModalBody").innerHTML = doc.body;
+      helpModal.classList.add("open");
+    }
+    function closeHelp() { helpModal.classList.remove("open"); }
+    document.querySelectorAll(".help-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openHelp(btn.dataset.help);
+      });
+    });
+    document.getElementById("helpModalClose").addEventListener("click", closeHelp);
+    document.getElementById("helpModalOk").addEventListener("click", closeHelp);
+    helpModal.addEventListener("click", (e) => { if (e.target === helpModal) closeHelp(); });
+
     function shortTagForMobile(events, tier) {
-      if (tier === "CLOSED") return "";
+      if (tier === "CLOSED") return "休場";
       if (!events || !events.length) return "通常";
       const joined = events.join(" ");
-      if (joined.includes("FOMC") && joined.includes("余波")) return "F余波";
+      if (joined.includes("FOMC") && joined.includes("余波")) return "FOMC余";
       if (joined.includes("FOMC")) return "FOMC";
-      if (joined.includes("日銀")) return "日銀";
+      if (joined.includes("日銀")) return "日銀会合";
       if (joined.includes("ECB")) return "ECB";
-      if (joined.includes("メジャーSQ")) return "大SQ";
-      if (joined.includes("雇用")) return "雇用";
-      if (joined.includes("CPI")) return "CPI";
+      if (joined.includes("メジャーSQ")) return "メジャーSQ";
+      if (joined.includes("雇用")) return "米雇用";
+      if (joined.includes("CPI")) return "米CPI";
       if (joined.includes("マイナーSQ")) return "SQ";
       if (joined.includes("月末")) return "月末";
       if (joined.includes("大発会")) return "大発会";
       if (joined.includes("成人の日") || joined.includes("🇯🇵")) return "日本祝";
-      if (joined.includes("米休場") || joined.includes("🇺🇸")) return "米休";
-      if (joined.includes("ゴトー日")) return "ゴトー";
-      return events[0].slice(0, 4);
+      if (joined.includes("米休場") || joined.includes("🇺🇸")) return "米休場";
+      if (joined.includes("ゴトー日")) return "ゴトー日";
+      return events[0].slice(0, 5);
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -812,40 +1085,51 @@
 
     function renderMorningReport() {
       const s = portalData.latest_status || {};
-      const dec = (s.decision || "GO").toUpperCase();
-      const cls = dec === "STOP" ? "stop" : (dec === "WATCH" || dec === "CAUTION" ? "watch" : "go");
+      const isClosed = Boolean(s.is_market_closed) || (s.decision || "").toUpperCase() === "CLOSED";
+      const dec = isClosed ? "CLOSED" : (s.decision || "GO").toUpperCase();
+      const cls = dec === "CLOSED" ? "closed" : (dec === "STOP" ? "stop" : (dec === "WATCH" || dec === "CAUTION" ? "watch" : "go"));
 
       const hero = document.getElementById("heroCard");
       hero.className = "hero " + cls;
       document.getElementById("decisionBadge").textContent = BADGE_LABEL[dec] || dec;
-      document.getElementById("tradeDateInfo").textContent = `対象日: ${s.trade_date || "-"} / 判定: ${(s.assessed_at_jst || "-").replace("T", " ").slice(0, 16)}`;
-      document.getElementById("totalScore").textContent = s.total_score ?? 0;
-      const wThr = s.watch_threshold ?? 35;
-      const sThr = s.stop_threshold ?? 75;
-      document.getElementById("thresholdInfo").textContent = `要注意${wThr}〜 / 停止${sThr}〜`;
-      document.getElementById("scoreMeter").style.width = Math.min(100, Math.round(((s.total_score || 0) / Math.max(sThr, 100)) * 100)) + "%";
+      const reasonSuffix = isClosed && s.market_closed_reason ? ` ｜ ${s.market_closed_reason}` : "";
+      document.getElementById("tradeDateInfo").textContent = `対象日: ${s.trade_date || "-"} / 判定: ${(s.assessed_at_jst || "-").replace("T", " ").slice(0, 16)}${reasonSuffix}`;
+
+      const scoreBox = document.getElementById("scoreBox");
+      const meterWrap = document.getElementById("meterWrap");
+      if (isClosed) {
+        scoreBox.innerHTML = '<div class="score-num" style="font-size:18px;color:#475569;">休場</div><div class="score-meta">GOLD取引なし</div>';
+        meterWrap.style.display = "none";
+      } else {
+        meterWrap.style.display = "block";
+        document.getElementById("totalScore").textContent = s.total_score ?? 0;
+        const wThr = s.watch_threshold ?? 35;
+        const sThr = s.stop_threshold ?? 75;
+        document.getElementById("thresholdInfo").textContent = `要注意${wThr}〜 / 停止${sThr}〜`;
+        document.getElementById("scoreMeter").style.width = Math.min(100, Math.round(((s.total_score || 0) / Math.max(sThr, 100)) * 100)) + "%";
+      }
       document.getElementById("summaryText").textContent = s.news_summary || "";
 
-      document.getElementById("mCalScore").textContent = `+${s.calendar_score ?? 0}点`;
+      document.getElementById("mCalScore").textContent = isClosed ? "休場" : `+${s.calendar_score ?? 0}点`;
       document.getElementById("mCalDetail").textContent = (s.calendar_events && s.calendar_events.length) ? s.calendar_events.join(" / ") : "特段のイベントなし";
 
       const vixVal = s.vix_value != null ? s.vix_value.toFixed(2) : "N/A";
       const vixDelta = (s.vix_change_pts != null && s.vix_change_pct != null)
         ? `前日比 ${s.vix_change_pts >= 0 ? "+" : ""}${s.vix_change_pts.toFixed(2)} (${s.vix_change_pct >= 0 ? "+" : ""}${s.vix_change_pct.toFixed(1)}%)`
-        : "前日比 N/A";
-      document.getElementById("mVixVal").textContent = `${vixVal} (+${s.vix_score ?? 0})`;
+        : "直近参考値";
+      document.getElementById("mVixVal").textContent = isClosed ? `${vixVal} (参考)` : `${vixVal} (+${s.vix_score ?? 0})`;
       document.getElementById("mVixDetail").textContent = vixDelta + (s.vix_is_shock ? " ⚡急騰" : "");
 
-      const pulse = portalData.usdjpy_pulse;
-      const priceText = pulse ? `${pulse.current_price.toFixed(2)}円` : "取得中";
-      const atrText = s.atr_ratio != null ? `ATR ${s.atr_ratio.toFixed(2)}倍 (+${s.atr_score ?? 0})` : "ATR N/A";
+      const pulse = portalData.gold_pulse;
+      const priceText = pulse ? `$${Number(pulse.current_price).toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1})}` : "取得中";
+      const atrText = s.atr_ratio != null ? `ATR ${s.atr_ratio.toFixed(2)}倍` + (isClosed ? "" : ` (+${s.atr_score ?? 0})`) : "ATR N/A";
       document.getElementById("mAtrVal").textContent = priceText;
-      document.getElementById("mAtrDetail").textContent = atrText + (pulse ? ` / 1h ${pulse.change_1h_pips >= 0 ? "+" : ""}${pulse.change_1h_pips}p` : "");
+      document.getElementById("mAtrDetail").textContent = atrText + (pulse ? ` / 1h ${pulse.change_1h_usd >= 0 ? "+" : ""}$${pulse.change_1h_usd}` : "");
 
       const offN = (s.news_official_remarks || []).length;
       const brkN = (s.news_breaking_topics || []).length;
-      document.getElementById("mNewsVal").textContent = `+${s.news_score ?? 0}点`;
-      document.getElementById("mNewsDetail").textContent = `要人 ${offN}件 / 突発 ${brkN}件`;
+      document.getElementById("mNewsVal").textContent = isClosed ? "休場" : `+${s.news_score ?? 0}点`;
+      document.getElementById("mNewsDetail").textContent = isClosed ? "翌営業日に再開" : `要人 ${offN}件 / 突発 ${brkN}件`;
 
       const catEl = document.getElementById("morningCatalysts");
       const items = [
@@ -853,7 +1137,9 @@
         ...(s.news_breaking_topics || []).map(t => ({ sev: "HIGH", label: "突発トピック", text: t })),
         ...(s.errors || []).map(t => ({ sev: "HIGH", label: "フェイルセーフ", text: t }))
       ];
-      if (!items.length) {
+      if (isClosed) {
+        catEl.innerHTML = `<div class="metric-sub">🎌 本日は${esc(s.market_closed_reason || "市場休場")}のため、GOLD市場の稼働はありません。翌営業日の朝7:00 JSTに通常判定を再開します。</div>`;
+      } else if (!items.length) {
         catEl.innerHTML = '<div class="metric-sub">現時点で朝8〜9時の異常ボラを引き起こす深夜要人発言・突発トピックスは検知されていません。</div>';
       } else {
         catEl.innerHTML = items.map(it => `
@@ -872,25 +1158,25 @@
         hBody.innerHTML = hist.map(r => `
           <tr>
             <td>${esc((r.assessed_at_jst || "").replace("T", " ").slice(0, 16))}</td>
-            <td><strong>${esc(r.decision)}</strong></td>
-            <td>${r.total_score}点</td>
+            <td><strong>${esc(r.decision === "CLOSED" ? "休場" : r.decision)}</strong></td>
+            <td>${r.decision === "CLOSED" ? "-" : r.total_score + "点"}</td>
             <td>${r.vix_value != null ? Number(r.vix_value).toFixed(2) : "-"}</td>
             <td>${r.atr_ratio != null ? Number(r.atr_ratio).toFixed(2) + "倍" : "-"}</td>
-            <td>+${r.news_score ?? 0}</td>
+            <td>${r.decision === "CLOSED" ? "-" : "+" + (r.news_score ?? 0)}</td>
           </tr>
         `).join("");
       }
     }
 
     function renderBreakingAlerts() {
-      const pulse = portalData.usdjpy_pulse;
-      const pulseBox = document.getElementById("usdjpyPulseBox");
+      const pulse = portalData.gold_pulse;
+      const pulseBox = document.getElementById("goldPulseBox");
       if (pulse) {
         pulseBox.style.display = "flex";
         pulseBox.className = "pulse-banner " + (pulse.alert_level === "SURGE" ? "surge" : (pulse.alert_level === "WATCH" ? "watch" : ""));
         document.getElementById("pulseHeadline").textContent = pulse.headline;
-        document.getElementById("pulseRange").textContent = `24h 高値 ${pulse.day_high.toFixed(2)} / 安値 ${pulse.day_low.toFixed(2)} （レンジ ${pulse.day_range_pips}pips）`;
-        document.getElementById("pulsePrice").textContent = `${pulse.current_price.toFixed(2)}円`;
+        document.getElementById("pulseRange").textContent = `24h 高値 $${Number(pulse.day_high).toLocaleString()} / 安値 $${Number(pulse.day_low).toLocaleString()} （レンジ $${pulse.day_range_usd}）`;
+        document.getElementById("pulsePrice").textContent = `$${Number(pulse.current_price).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
       }
 
       const all = portalData.breaking_alerts || [];
@@ -935,9 +1221,10 @@
 
       const evList = (info.events || []).length
         ? info.events.map(e => `<li>${esc(e)}</li>`).join("")
-        : "<li>特段の確定イベントなし（当朝のVIX・深夜ニュース監視で判断）</li>";
+        : "<li>特段の確定イベントなし（当朝のVIX・GOLD ATR・深夜ニュース監視で判断）</li>";
+      const ptsInfo = info.tier === "CLOSED" ? "市場休場" : `事前基礎点 +${info.score}点`;
       document.getElementById("calDayDetail").innerHTML = `
-        <strong>${viewYear}年${viewMonth}月${info.day}日 (${info.weekday_ja}) — ${esc(info.tier_label)}（基礎点 +${info.score}点）</strong>
+        <strong>${viewYear}年${viewMonth}月${info.day}日 (${info.weekday_ja}) — ${esc(info.tier_label)}（${ptsInfo}）</strong>
         <ul style="margin:6px 0 0 18px;padding:0;">${evList}</ul>
       `;
     }
@@ -962,32 +1249,34 @@
 
       const c = cal.counts;
       document.getElementById("calMonthStats").innerHTML = `
-        <span class="badge HIGH">🛑 最重要 ${c.critical}日</span>
+        <span class="badge HIGH">🛑 危険 ${c.critical}日</span>
         <span class="badge WATCH">⚠️ 要注意 ${c.watch}日</span>
-        <span class="tag-pill">🟡 軽警戒 ${c.mild}日</span>
+        <span class="tag-pill" style="background:#FEF08A;color:#713F12;">🟡 軽警戒 ${c.mild}日</span>
         <span class="badge GO">✅ 通常 ${c.go}日</span>
       `;
 
-      // Put weekday headers AND date cells inside the EXACT SAME 7-column grid!
+      // Mon-Fri ONLY 5-column unified grid (no Saturday/Sunday!)
       const cells = [
         '<div class="cal-dow-cell">月</div>',
         '<div class="cal-dow-cell">火</div>',
         '<div class="cal-dow-cell">水</div>',
         '<div class="cal-dow-cell">木</div>',
         '<div class="cal-dow-cell">金</div>',
-        '<div class="cal-dow-cell sat">土</div>',
-        '<div class="cal-dow-cell sun">日</div>',
       ];
 
-      const firstDow = (new Date(viewYear, viewMonth - 1, 1).getDay() + 6) % 7;
-      for (let i = 0; i < firstDow; i++) {
-        cells.push('<div class="cal-cell empty"></div>');
+      const weekdays = cal.days.filter(d => !d.is_weekend);
+      if (weekdays.length > 0) {
+        const leadEmpty = weekdays[0].weekday; // 0=Mon .. 4=Fri
+        for (let i = 0; i < leadEmpty; i++) {
+          cells.push('<div class="cal-cell empty"></div>');
+        }
       }
-      for (const d of cal.days) {
+
+      for (const d of weekdays) {
         const tier = (d.tier || "GO").toLowerCase();
-        const ptsText = d.tier === "CLOSED" ? "休" : (d.score > 0 ? `+${d.score}` : "0");
-        const mobileTag = shortTagForMobile(d.events, d.tier);
-        const desktopEv = (d.events || []).join(" / ") || (d.tier === "CLOSED" ? "休場" : "通常稼働見込み");
+        const ptsText = d.tier === "CLOSED" ? "休場" : (d.score > 0 ? `+${d.score}` : "0");
+        const mobileTag = d.tier === "CLOSED" ? (d.day === 1 && viewMonth === 1 ? "元日" : (d.day === 25 && viewMonth === 12 ? "Xmas" : "休場")) : shortTagForMobile(d.events, d.tier);
+        const desktopEv = (d.events || []).join(" / ") || (d.tier === "CLOSED" ? "GOLD市場休場" : "通常稼働見込み");
         cells.push(`
           <div class="cal-cell ${tier}" data-day="${d.day}">
             <div class="cal-cell-top-desktop">
@@ -1005,25 +1294,27 @@
         cell.addEventListener("click", () => showDayDetail(cal, Number(cell.dataset.day)));
       });
 
-      // Render readable list of key event days below calendar for effortless mobile scanning
-      const notable = cal.days.filter(d => d.tier === "CRITICAL" || d.tier === "WATCH" || d.tier === "MILD");
+      const notable = weekdays.filter(d => d.tier === "CRITICAL" || d.tier === "WATCH" || d.tier === "MILD" || d.tier === "CLOSED");
       const picksEl = document.getElementById("calMonthPicks");
       if (!notable.length) {
         picksEl.innerHTML = '<div class="metric-sub">この月に事前確定の警戒イベントはありません。</div>';
       } else {
-        picksEl.innerHTML = notable.map(d => `
-          <div class="pick-row ${d.tier}">
-            <div class="pick-date">${viewMonth}/${d.day} (${d.weekday_ja})</div>
-            <div style="min-width:0;flex:1;">
-              <span class="badge ${d.tier === 'CRITICAL' ? 'HIGH' : (d.tier === 'WATCH' ? 'WATCH' : 'INFO')}">${esc(d.tier_label)} +${d.score}</span>
-              <div style="margin-top:3px;color:#1E293B;overflow-wrap:anywhere;">${esc((d.events || []).join(" / ") || "-")}</div>
+        picksEl.innerHTML = notable.map(d => {
+          const bCls = d.tier === "CRITICAL" ? "HIGH" : (d.tier === "WATCH" ? "WATCH" : (d.tier === "CLOSED" ? "CLOSED" : "INFO"));
+          const scoreLabel = d.tier === "CLOSED" ? "市場休場" : `${d.tier_label} +${d.score}`;
+          return `
+            <div class="pick-row ${d.tier}">
+              <div class="pick-date">${viewMonth}/${d.day} (${d.weekday_ja})</div>
+              <div style="min-width:0;flex:1;">
+                <span class="badge ${bCls}">${esc(scoreLabel)}</span>
+                <div style="margin-top:3px;color:#1E293B;overflow-wrap:anywhere;">${esc((d.events || []).join(" / ") || "-")}</div>
+              </div>
             </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
-      // Auto-select top risk day or 1st day for immediate preview
-      const initialDay = (cal.top_risk_days && cal.top_risk_days.length) ? cal.top_risk_days[0].day : 1;
+      const initialDay = (cal.top_risk_days && cal.top_risk_days.length) ? cal.top_risk_days[0].day : (weekdays[0] ? weekdays[0].day : 1);
       showDayDetail(cal, initialDay);
     }
 
@@ -1044,10 +1335,16 @@
         renderMorningReport();
         renderBreakingAlerts();
         renderCalendar();
-        const hashTab = (location.hash || "").replace(/^#tab=/, "");
+        const rawHash = (location.hash || "").replace(/^#/, "");
+        const params = new URLSearchParams(rawHash);
+        const hashTab = params.get("tab") || (rawHash.startsWith("tab=") ? rawHash.slice(4) : "");
         if (hashTab && document.getElementById("tab-" + hashTab)) {
           const btn = document.querySelector(`.tab-btn[data-tab="${hashTab}"]`);
           if (btn) btn.click();
+        }
+        const hashHelp = params.get("help");
+        if (hashHelp && HELP_DOCS[hashHelp]) {
+          openHelp(hashHelp);
         }
       } catch (err) {
         document.getElementById("decisionBadge").textContent = "データの読み込みに失敗しました";
