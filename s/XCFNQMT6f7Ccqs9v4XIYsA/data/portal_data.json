@@ -1,12 +1,12 @@
 {
-  "generated_at_jst": "2027-01-01T17:38:53+09:00",
+  "generated_at_jst": "2027-01-01T17:48:36+09:00",
   "instrument": "GOLD (XAUUSD)",
   "current_year": 2027,
   "current_month": 1,
   "current_month_key": "2027-01",
   "latest_status": {
-    "assessed_at_jst": "2027-01-01T17:38:50+09:00",
-    "assessed_epoch": 1798792730,
+    "assessed_at_jst": "2027-01-01T17:48:32+09:00",
+    "assessed_epoch": 1798793312,
     "trade_date": "2027-01-01",
     "is_trading_day": false,
     "is_market_closed": true,
@@ -56,6 +56,7 @@
     ],
     "errors": []
   },
+  "exit_check_status": null,
   "gold_pulse": null,
   "breaking_alerts": [
     {
@@ -197,29 +198,6 @@
       ],
       "tag_ids": [
         "BOJ"
-      ]
-    },
-    {
-      "title": "本日1月1日の金価格：新年最初の日に急騰。 - Vietnam.vn",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRzVDRGZzMnNvak1ZOXJEYjJBdDQ3QlkyN1k5dThzcnVzNzBRUC1SSHgzY2x0cWtuOEx5X2xPWV9xRjI5QVIwQXNZZU5QYmJHQjJEU0NidUpzTnV5NE5uU05UaFQ3aVFXc0pfUHhaMkxuOTBBZTF5N0pZb0J1Z2kxejVjNzRvWVE?oc=5",
-      "source": "Vietnam.vn",
-      "pub_jst": "01/01 09:45 JST",
-      "pub_epoch": 1798764300,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "GOLD",
-          "label": "GOLD・金"
-        },
-        {
-          "id": "SHOCK",
-          "label": "突発ショック"
-        }
-      ],
-      "tag_ids": [
-        "GOLD",
-        "SHOCK"
       ]
     },
     {
@@ -382,24 +360,6 @@
       ]
     },
     {
-      "title": "Materials Down as Copper Spike Offset by Gold Weakness -- Materials Roundup - Moomoo",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeDBZc0xPSzIxZm9lMS1UZUkxSkdGTzNsNkJzemE4UmxsSHpYaHFTREZMS005V3czblVqNTdjYXRSSURtMThqN29qTl9KRVRKNU93SlhQZEFBbTU3NWxkdFEtVU9Cd2E1Rll0a3AxdTBlWHJuV2wxX29hZFpzNXZLV2hBVmwwODBXTEU2QnYwVFNYcmYxZFpHaVFVZ3NpZksteERhRHZETmpDUnFI?oc=5",
-      "source": "Moomoo",
-      "pub_jst": "01/01 07:39 JST",
-      "pub_epoch": 1798756760,
-      "severity": "WATCH",
-      "severity_label": "要注意",
-      "tags": [
-        {
-          "id": "GOLD",
-          "label": "GOLD・金"
-        }
-      ],
-      "tag_ids": [
-        "GOLD"
-      ]
-    },
-    {
       "title": "【独自】日銀の９月利上げ示唆で介入 米国、植田総裁発言を評価 - 山陽新聞",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1cGtDRW55NmJlYkxlakFtU1pnUmlzZHYzVHJodGo2U01PMnBGczNBZmZLd25SdFRiTVg1a2lRV1FNQ0FKVi1sT3AzZ1JUaGpGRHVkRWMtTlpnZw?oc=5",
       "source": "山陽新聞",
@@ -454,6 +414,24 @@
       ]
     },
     {
+      "title": "米ＦＲＢ、０・２５％利上げ決定 ２会合ぶり、２７年は２回を予測 - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsUDhjb09uRXRNSk1oS1pVVWdobE45ZU92Z2RMQXptcTlNeWpZZUdlWTRyd3FYNzVvcjRsM2F4enE3ZURMN19JVHFnZmt6WXpDWHdfSXNWTm44UFU?oc=5",
+      "source": "山陽新聞",
+      "pub_jst": "01/01 06:56 JST",
+      "pub_epoch": 1798754175,
+      "severity": "INFO",
+      "severity_label": "速報",
+      "tags": [
+        {
+          "id": "FED",
+          "label": "FRB・要人"
+        }
+      ],
+      "tag_ids": [
+        "FED"
+      ]
+    },
+    {
       "title": "米インフレ懸念再燃でドル高が継続 ドル円は再び１６３円台をうかがう展開＝ＮＹ為替概況 - - みんかぶ FX/為替",
       "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE45aW8tandMRmVqTjJkTi1MdzdYbkNsWE5SQTBidndRWkJuWWNfOVpZbWpDbURYalNHaUlEQ2FsN1lkMTJxSnhkQg?oc=5",
       "source": "みんかぶ FX/為替",
@@ -469,24 +447,6 @@
       ],
       "tag_ids": [
         "USD"
-      ]
-    },
-    {
-      "title": "米ＦＲＢ、０・２５％利上げ決定 ２会合ぶり、２７年は２回を予測 - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQb3E0TW8wWXNjZU1KSV94SGZtZmR0RVR4T1A5cmY5YnFXelkxeUZfYnY3ek9UaHRObWNzY0E4ejZXR0swb0V5dFlLUGNSOW5FdXJLZEpTNFNLZGJTTnNMQUZqaTV3T0I5czFrU3dMd1c4SUVsaHBrallnY20wcW5SUEQ0eGNWZDBm?oc=5",
-      "source": "山陽新聞",
-      "pub_jst": "01/01 06:33 JST",
-      "pub_epoch": 1798752834,
-      "severity": "INFO",
-      "severity_label": "速報",
-      "tags": [
-        {
-          "id": "FED",
-          "label": "FRB・要人"
-        }
-      ],
-      "tag_ids": [
-        "FED"
       ]
     },
     {
@@ -762,6 +722,24 @@
       ]
     },
     {
+      "title": "The Federal Reserve's Hawkish Pivot: AI Drives Up Inflation, Intense Long-Short Battle for Bitcoin in 2027 - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQenlVTXVZRWpGM3ljTVpQLXk5WWs1MnQ2WDROWURPUkdNTG9wWGRSZjl3M09hNE1nalk1V01jVFY0dE1Qc2pKVnlBMHNQQmVEaS1oUkFVMG9Sa0ZiY0VVRmctbENhWG95TkZQRHROb1A4R1ZpNWdTN202OFpCNGhQNEtmQmx5WlB0aWkzbVJKT3FUWHd1b2JpX0N4VWJfY2E1MFQyZA?oc=5",
+      "source": "Moomoo",
+      "pub_jst": "12/31 14:05 JST",
+      "pub_epoch": 1798693500,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "SHOCK",
+          "label": "突発ショック"
+        }
+      ],
+      "tag_ids": [
+        "SHOCK"
+      ]
+    },
+    {
       "title": "NY円、162円台前半 為替介入警戒でドル売りやや優勢 - 毎日新聞",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XUHJFcHFfVjZ2UjhJeHEza2ZyU0dDWnp4VEFpUGNzcm1tWEdBaVlFMWd5cUNnTkpQSDZ6eHFXMXhoN1huLVJmYURfcG82bndNTTNWODBnZnR2Sk9pYWdwTWN4TVNBemRO?oc=5",
       "source": "毎日新聞",
@@ -794,6 +772,29 @@
         }
       ],
       "tag_ids": [
+        "FED"
+      ]
+    },
+    {
+      "title": "FRBのタカ派利上げが重荷 金価格は年間18%超下落、2013年以来の最悪の年となる可能性 - BigGo ファイナンス",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBlcFlvMDFPamRieml6ckpGWFR3UEFMZVpZaXZNd2c5MDg1T0ViU0xYX2gxLVNRSXR5SDBPQno4NGJoazlISmJUcmNkbXRVVUxudXVFUGUwQkpva1N4bUh1MlZaYmZKZklNVi1LWG5jaEZ6YkxM?oc=5",
+      "source": "BigGo ファイナンス",
+      "pub_jst": "12/31 08:25 JST",
+      "pub_epoch": 1798673100,
+      "severity": "WATCH",
+      "severity_label": "要注意",
+      "tags": [
+        {
+          "id": "GOLD",
+          "label": "GOLD・金"
+        },
+        {
+          "id": "FED",
+          "label": "FRB・要人"
+        }
+      ],
+      "tag_ids": [
+        "GOLD",
         "FED"
       ]
     },
@@ -12948,6 +12949,21 @@
     }
   },
   "recent_history": [
+    {
+      "assessed_at_jst": "2027-01-01T17:48:32+09:00",
+      "trade_date": "2027-01-01",
+      "run_kind": "MONITOR",
+      "decision": "CLOSED",
+      "stop_flag": 1,
+      "total_score": 0,
+      "calendar_score": 0,
+      "vix_value": 17.69,
+      "vix_score": 0,
+      "atr_ratio": 0.94,
+      "atr_score": 0,
+      "news_score": 0,
+      "outcome_max_adverse_pips": null
+    },
     {
       "assessed_at_jst": "2027-01-01T17:38:50+09:00",
       "trade_date": "2027-01-01",

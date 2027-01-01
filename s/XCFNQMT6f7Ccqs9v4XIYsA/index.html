@@ -845,6 +845,14 @@
         </div>
       </div>
 
+      <div id="exitDefenseCard" class="card" style="border-left:5px solid #2563EB;">
+        <div class="card-title">
+          <span>🛡️ 第2防衛線：08:50 撤退判断</span>
+          <button class="help-btn" data-help="exit_defense" aria-label="第2防衛線の解説">?</button>
+        </div>
+        <div id="exitDefenseBody" class="metric-sub">毎営業日 08:50 JST ごろに、朝8:00からの GOLD 値動きを解析して未決済ポジションの撤退判断アラートを配信します。</div>
+      </div>
+
       <div class="card">
         <div class="card-title">
           <span>🚨 検知した深夜要人発言・突発トピックス</span>
@@ -932,7 +940,7 @@
 
     <footer class="footer">
       <p style="margin:0 0 4px;">※本サイトの判定・カレンダーは資金を守るための事前判断材料であり、将来の相場動向やロスカット回避を100%保証するものではありません。最終判断は各自の責任で行ってください。</p>
-      <p style="margin:0;">対象：GOLD (XAUUSD) ｜ 深夜〜朝10時は15分おき・平日日中は30分おき自動更新 ｜ 検索エンジン非公開</p>
+      <p style="margin:0;">対象：GOLD (XAUUSD) ｜ 03〜10時は15分おき・平日その他30分おき・土日6時間おき自動更新 ｜ 検索エンジン非公開</p>
     </footer>
   </main>
 
@@ -1000,6 +1008,17 @@
                <p>例：FRB議長・連銀総裁の利上げ発言、日銀総裁の発言、財務官の為替介入けん制、NY株の大幅急落、通信・取引障害、地政学ショックなど。</p>
                <div class="modal-tip">💡 解説コラムや仮想通貨など関係ないニュースは自動除外し、GOLDの朝8時相場に直撃しやすい速報だけを厳選しています。</div>`
       },
+      exit_defense: {
+        title: "🛡️ 第2防衛線：08:50 撤退判断アラートとは？",
+        body: `<p>朝8〜9時（冬時間）のトレードは、<strong>09:00の東京株式市場オープン前</strong>に決済完了させるのが基本です。</p>
+               <p>万が一 <strong>08:50時点でまだポジションが決済できていない場合</strong>、09:00以降の急変に巻き込まれて大きなロスカットにつながる危険が高まります。</p>
+               <p>この第2防衛線は毎営業日08:50ごろに 08:00からのGOLD実値幅を自動計測し、<br>
+                  ・<strong>🚨 即時撤退推奨</strong>（レンジ$20超・片道$15超・危険日）<br>
+                  ・<strong>⚠️ 09:00前手仕舞い推奨</strong>（レンジ$10超・要注意日）<br>
+                  ・<strong>⏰ タイムリミット確認</strong>（静穏だが未決済なら撤退検討）<br>
+                  の3段階でメール＆本画面へ通知します。</p>
+               <div class="modal-tip">💡 すでに利確が終わっている朝はスルーしてOK！捕まっている朝だけ「撤退の合図」としてご活用ください。</div>`
+      },
       catalysts: {
         title: "🚨 深夜要人発言・突発トピックス欄の見方",
         body: `<p>今朝の判定で実際にスコア加算の原因となった「深夜の要人発言」と「突発トピックス」の見出し一覧です。</p>
@@ -1032,7 +1051,7 @@
                   ・<strong style="color:#A16207;">黄色（軽警戒 / +10〜24点・祝日）</strong>：薄商いやイベント前日。当朝のニュース次第<br>
                   ・<strong style="color:#059669;">白（通常稼働見込み）</strong>：事前イベントなし<br>
                   ・<strong style="color:#475569;">グレー（市場休場）</strong>：元日・クリスマス・聖金曜日などGOLD休場</p>
-               <div class="modal-tip">💡 当日に突発ニュース・VIX急騰・GOLD急変を検知すると、今日のセルが <strong>LIVE</strong> バッジ付きで自動的に赤／オレンジへ切り替わります（深夜〜朝10時は15分おき、平日日中は30分おき更新）。</div>`
+               <div class="modal-tip">💡 当日に突発ニュース・VIX急騰・GOLD急変を検知すると、今日のセルが <strong>LIVE</strong> バッジ付きで自動的に赤／オレンジへ切り替わります（03〜10時は15分おき、平日その他は30分おき、土日は6時間おき更新）。</div>`
       }
     };
 
@@ -1145,6 +1164,28 @@
       const brkN = (s.news_breaking_topics || []).length;
       document.getElementById("mNewsVal").textContent = isClosed ? "休場" : `+${s.news_score ?? 0}点`;
       document.getElementById("mNewsDetail").textContent = isClosed ? "翌営業日に再開" : `要人 ${offN}件 / 突発 ${brkN}件`;
+
+      const ex = portalData.exit_check_status;
+      const exCard = document.getElementById("exitDefenseCard");
+      const exBody = document.getElementById("exitDefenseBody");
+      if (ex && ex.trade_date === s.trade_date) {
+        const color = ex.exit_level === "EXIT_NOW" ? "#DC2626" : (ex.exit_level === "EXIT_CAUTION" ? "#EA580C" : "#2563EB");
+        const bg = ex.exit_level === "EXIT_NOW" ? "#FEF2F2" : (ex.exit_level === "EXIT_CAUTION" ? "#FFF7ED" : "#F8FAFC");
+        exCard.style.borderLeftColor = color;
+        exCard.style.background = bg;
+        const moveText = ex.move_from_open_usd != null ? `08:00比 ${ex.move_from_open_usd >= 0 ? "+" : ""}${ex.move_from_open_usd}ドル / レンジ $${ex.session_range_usd}` : "5分足未取得";
+        exBody.innerHTML = `
+          <div style="font-size:14px;font-weight:800;color:${color};margin-bottom:4px;">${esc(ex.headline)}</div>
+          <div style="font-size:12.5px;color:#1E293B;margin-bottom:4px;">${esc(ex.advice)}</div>
+          <div style="font-size:11.5px;color:#475569;">実測（${esc((ex.checked_at_jst || "").slice(11, 16))} JST）: ${esc(moveText)}</div>
+        `;
+      } else {
+        exCard.style.borderLeftColor = "#2563EB";
+        exCard.style.background = "#FFFFFF";
+        exBody.textContent = isClosed
+          ? "本日はGOLD市場休場のため、08:50撤退判断アラートは休止です（翌営業日 08:50 JST に自動再開）。"
+          : "毎営業日 08:50 JST ごろに、朝8:00からの GOLD 値動きを解析して未決済ポジションの撤退判断アラートをメール＆本画面へ配信します。";
+      }
 
       const catEl = document.getElementById("morningCatalysts");
       const items = [
